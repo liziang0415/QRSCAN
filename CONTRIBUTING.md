@@ -4,4 +4,4 @@ Use focused feature branches and PRs into `main`. Link the relevant PLAN.md mile
 
 Run the README build/test commands before submitting. Include manual verification for menu-bar, keyboard, permissions, or window changes. CI cannot validate camera hardware or macOS privacy prompts. The generated Xcode project is committed; if you change project.yml, regenerate with XcodeGen and include both files.
 
-Repository owner, visibility, and license are not yet selected. Do not publish a release or add signing credentials until those decisions are made.
+The repository is public at liziang0415/QRSCAN. A license has not yet been selected. Do not publish a release or add signing credentials until those decisions are made.

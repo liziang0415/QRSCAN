@@ -13,6 +13,7 @@
 
 - Xcode 27.2 (27B52), Apple Silicon host.
 - Debug build and all 7 XCTest cases passed.
+- [GitHub Actions run 49297255177](https://github.com/liziang0415/QRSCAN/actions/runs/49297255177) passed unit tests and both architecture builds on Xcode 16.4 for implementation commit `42ef49f`.
 - Release universal build succeeded; `lipo -archs` reports `x86_64 arm64`.
 - Settings inspected through accessibility and screenshot tools: default shortcut registered, native controls visible, screen recording not allowed, camera not requested.
 - Clicking Scan Screen without permission displayed the expected permission/relaunch guidance.
@@ -34,4 +35,4 @@ Run on macOS 14 and a current macOS version. Record the OS, hardware, commit, an
 - [ ] Verify no camera prompt at launch and no camera indicator from the milestone-1 Camera Scan placeholder.
 - [ ] Check light/dark appearance, keyboard navigation, and VoiceOver labels.
 
-Milestone 1 has implemented code and local build/test evidence. Do not mark the full acceptance gate complete until minimum-OS, physical-shortcut, real-capture, and hosted CI checks have passed.
+Milestone 1 has implemented code and local build/test evidence. Do not mark the full acceptance gate complete until minimum-OS, physical-shortcut, real-capture, checks have passed. Hosted CI has passed.

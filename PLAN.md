@@ -238,6 +238,6 @@ Configure required build/test checks where repository settings support them. Kee
 
 Defer QR generation, scan history, cloud sync, OCR, non-QR barcode formats, custom protocol actions, App Store publishing, and automatic updates until after the first release. External camera selection can follow the built-in camera flow.
 
-Before repository creation, settle owner and visibility. Before publication, settle app name, bundle identifier, license, and signing credentials. These decisions do not block the first local prototype.
+Repository owner and visibility are settled: liziang0415/QRSCAN, public. Before release publication, settle the final app name, bundle identifier, license, and signing credentials. Remaining milestone-1 acceptance checks are tracked in [issue #1](https://github.com/liziang0415/QRSCAN/issues/1).
 
 **First implementation deliverable:** a runnable menu-bar app whose global shortcut captures the screen, decodes a single QR URL, and opens it exactly once in the default browser. Then complete multi-code selection and camera mode in that order.
