@@ -1,0 +1,20 @@
+name: macOS build and test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: xcodebuild -version
+      - name: Unit tests
+        run: xcodebuild test -project QRSCAN.xcodeproj -scheme QRSCAN -destination 'platform=macOS' -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO
+      - name: Compile both architectures
+        run: xcodebuild build -project QRSCAN.xcodeproj -scheme QRSCAN -configuration Release -derivedDataPath build/universal ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO

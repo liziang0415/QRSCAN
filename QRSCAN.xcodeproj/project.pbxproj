@@ -1,0 +1,457 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		32F47A33053BA25192D1470E /* ShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */; };
+		4668E6EF4333B185C8B0B790 /* QRSCANApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF24D5F8276EFDAAD56849DF /* QRSCANApp.swift */; };
+		558D4ED139193CF0CC44B3A7 /* QRDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB15C64F6FCE990D9209E9D1 /* QRDetectorTests.swift */; };
+		694D7C1EB9E800D35B267D65 /* QRDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5745D7594C15505C3BB05E7C /* QRDetector.swift */; };
+		829A4D37FC1E32CD25C133D9 /* PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F48B424BD0CFD6836FD75496 /* PermissionService.swift */; };
+		85132548E582A18075F9EB04 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA45600A739C48C0A6A26800 /* AppModel.swift */; };
+		AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1467C887412068140A00C0 /* Shortcut.swift */; };
+		B2ED12A75233771DCF8DB998 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8238EB4F32D77D015EE5206A /* SettingsView.swift */; };
+		D75A5983E575FA5B3B08E5AC /* ScreenCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9395148A06E645739997743 /* ScreenCaptureService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		24C0C1899C3B83A0A4001FA3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 81E15DD97AE755F36E6DC13C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 64A44CDC43971E0C22637CC6;
+			remoteInfo = QRSCAN;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0CBA1EF2B9E971F68C4C6879 /* QRSCAN.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QRSCAN.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5745D7594C15505C3BB05E7C /* QRDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetector.swift; sourceTree = "<group>"; };
+		5F1467C887412068140A00C0 /* Shortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcut.swift; sourceTree = "<group>"; };
+		63EEC922DF50F8E9DB417AFE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8238EB4F32D77D015EE5206A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9EA3991FDD6CD02CFE2A77BE /* QRSCANTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QRSCANTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutTests.swift; sourceTree = "<group>"; };
+		BA45600A739C48C0A6A26800 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		DB15C64F6FCE990D9209E9D1 /* QRDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetectorTests.swift; sourceTree = "<group>"; };
+		DF24D5F8276EFDAAD56849DF /* QRSCANApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRSCANApp.swift; sourceTree = "<group>"; };
+		E9395148A06E645739997743 /* ScreenCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureService.swift; sourceTree = "<group>"; };
+		F48B424BD0CFD6836FD75496 /* PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0B71D2748AF5EEB2E1ACB414 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				E9395148A06E645739997743 /* ScreenCaptureService.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		4387B418326CC3F0FDBB938C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0CBA1EF2B9E971F68C4C6879 /* QRSCAN.app */,
+				9EA3991FDD6CD02CFE2A77BE /* QRSCANTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		43A46453AF60B470FCDEFAF9 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F48B424BD0CFD6836FD75496 /* PermissionService.swift */,
+				5F1467C887412068140A00C0 /* Shortcut.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4AF4AE9974773811B4F58635 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				8238EB4F32D77D015EE5206A /* SettingsView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		511885F7B19A8BFC6CF0A9E1 /* QRSCAN */ = {
+			isa = PBXGroup;
+			children = (
+				63EEC922DF50F8E9DB417AFE /* Info.plist */,
+				68DB58004B6FFB2FB1E77006 /* App */,
+				0B71D2748AF5EEB2E1ACB414 /* Capture */,
+				D3964C3CF2A88AEE92151906 /* Detection */,
+				43A46453AF60B470FCDEFAF9 /* Services */,
+				4AF4AE9974773811B4F58635 /* UI */,
+			);
+			path = QRSCAN;
+			sourceTree = "<group>";
+		};
+		54BF745E9D7F569D94487C86 = {
+			isa = PBXGroup;
+			children = (
+				511885F7B19A8BFC6CF0A9E1 /* QRSCAN */,
+				65E86D48994F3475558CC906 /* QRSCANTests */,
+				4387B418326CC3F0FDBB938C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		65E86D48994F3475558CC906 /* QRSCANTests */ = {
+			isa = PBXGroup;
+			children = (
+				DB15C64F6FCE990D9209E9D1 /* QRDetectorTests.swift */,
+				B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */,
+			);
+			path = QRSCANTests;
+			sourceTree = "<group>";
+		};
+		68DB58004B6FFB2FB1E77006 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BA45600A739C48C0A6A26800 /* AppModel.swift */,
+				DF24D5F8276EFDAAD56849DF /* QRSCANApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D3964C3CF2A88AEE92151906 /* Detection */ = {
+			isa = PBXGroup;
+			children = (
+				5745D7594C15505C3BB05E7C /* QRDetector.swift */,
+			);
+			path = Detection;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		64A44CDC43971E0C22637CC6 /* QRSCAN */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BC1A80E7E9C8AC360395445 /* Build configuration list for PBXNativeTarget "QRSCAN" */;
+			buildPhases = (
+				19090F6D2136683012DD9DA3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QRSCAN;
+			packageProductDependencies = (
+			);
+			productName = QRSCAN;
+			productReference = 0CBA1EF2B9E971F68C4C6879 /* QRSCAN.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DF3731E58A44695962DD1B83 /* QRSCANTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A197815E9C577F137B1DF3DB /* Build configuration list for PBXNativeTarget "QRSCANTests" */;
+			buildPhases = (
+				BB064EFDD95802781E69A776 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1D9960D265111FDE9EEAB94C /* PBXTargetDependency */,
+			);
+			name = QRSCANTests;
+			packageProductDependencies = (
+			);
+			productName = QRSCANTests;
+			productReference = 9EA3991FDD6CD02CFE2A77BE /* QRSCANTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		81E15DD97AE755F36E6DC13C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 986846CB4C65D5FF7507C25C /* Build configuration list for PBXProject "QRSCAN" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 54BF745E9D7F569D94487C86;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4387B418326CC3F0FDBB938C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				64A44CDC43971E0C22637CC6 /* QRSCAN */,
+				DF3731E58A44695962DD1B83 /* QRSCANTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		19090F6D2136683012DD9DA3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85132548E582A18075F9EB04 /* AppModel.swift in Sources */,
+				829A4D37FC1E32CD25C133D9 /* PermissionService.swift in Sources */,
+				694D7C1EB9E800D35B267D65 /* QRDetector.swift in Sources */,
+				4668E6EF4333B185C8B0B790 /* QRSCANApp.swift in Sources */,
+				D75A5983E575FA5B3B08E5AC /* ScreenCaptureService.swift in Sources */,
+				B2ED12A75233771DCF8DB998 /* SettingsView.swift in Sources */,
+				AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB064EFDD95802781E69A776 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				558D4ED139193CF0CC44B3A7 /* QRDetectorTests.swift in Sources */,
+				32F47A33053BA25192D1470E /* ShortcutTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1D9960D265111FDE9EEAB94C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 64A44CDC43971E0C22637CC6 /* QRSCAN */;
+			targetProxy = 24C0C1899C3B83A0A4001FA3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1E93262BF4533D0D2C4B8698 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.qrscan.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QRSCAN.app/Contents/MacOS/QRSCAN";
+			};
+			name = Debug;
+		};
+		463CE5E1831AD34812E87022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		75444C110D37C7E87BF79229 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QRSCAN/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.qrscan.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BB3B852DBB771D38BD0807F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QRSCAN/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.qrscan.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CC72D6A62819F58AE5D1FC83 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.qrscan.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QRSCAN.app/Contents/MacOS/QRSCAN";
+			};
+			name = Release;
+		};
+		F751A2032EC5AB90D357B704 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BC1A80E7E9C8AC360395445 /* Build configuration list for PBXNativeTarget "QRSCAN" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75444C110D37C7E87BF79229 /* Debug */,
+				BB3B852DBB771D38BD0807F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		986846CB4C65D5FF7507C25C /* Build configuration list for PBXProject "QRSCAN" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F751A2032EC5AB90D357B704 /* Debug */,
+				463CE5E1831AD34812E87022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A197815E9C577F137B1DF3DB /* Build configuration list for PBXNativeTarget "QRSCANTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E93262BF4533D0D2C4B8698 /* Debug */,
+				CC72D6A62819F58AE5D1FC83 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 81E15DD97AE755F36E6DC13C /* Project object */;
+}
