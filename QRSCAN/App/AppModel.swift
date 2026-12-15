@@ -6,14 +6,14 @@ final class AppModel: ObservableObject {
     @Published var shortcut: Shortcut
     @Published var shortcutStatus = ""
     @Published var shortcutFailed = false
-    @Published var scanStatus = "Ready for a screen scan diagnostic."
-    @Published private(set) var scanning = false
     let permissions = PermissionService()
     let shortcuts = ShortcutService()
-    private let capture = ScreenCaptureService()
+    let scanner: ScanCoordinator
     var showSettings: (() -> Void)?
 
     init() {
+        let capture = ScreenCaptureService()
+        scanner = ScanCoordinator(capture: { try await capture.scan() }, openURL: { NSWorkspace.shared.open($0) })
         if let data = UserDefaults.standard.data(forKey: "shortcut"),
            let saved = try? JSONDecoder().decode(Shortcut.self, from: data), saved.isValid {
             shortcut = saved
@@ -39,24 +39,13 @@ final class AppModel: ObservableObject {
     }
 
     func scanScreen() {
-        guard !scanning else { return }
+        guard scanner.canStart else { return }
         permissions.refresh()
         guard permissions.screenGranted else {
-            scanStatus = "Allow screen recording, then try Scan Screen again. If macOS requests a relaunch, quit and reopen QRSCAN."
             showSettings?()
             permissions.requestScreen()
             return
         }
-        scanning = true
-        scanStatus = "Scanning connected displays…"
-        Task {
-            defer { scanning = false; showSettings?() }
-            do {
-                let report = try await capture.diagnose()
-                scanStatus = "Scanned \(report.displays) display(s). Found \(report.codes) QR code(s). Browser opening and selection will arrive in the next milestones."
-            } catch {
-                scanStatus = "Scan failed: \(error.localizedDescription)"
-            }
-        }
+        scanner.start()
     }
 }

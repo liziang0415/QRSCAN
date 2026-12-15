@@ -2,11 +2,13 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var model: AppModel
+    @ObservedObject var scanner: ScanCoordinator
     @ObservedObject var permissions: PermissionService
     @State private var draft: Shortcut
 
     init(model: AppModel) {
         self.model = model
+        scanner = model.scanner
         permissions = model.permissions
         _draft = State(initialValue: model.shortcut)
     }
@@ -42,21 +44,28 @@ struct SettingsView: View {
                     Button("Open System Settings") { permissions.openScreenSettings() }
                     Button("Refresh") { permissions.refresh() }
                 }
+                if !permissions.screenGranted {
+                    Text("Allow screen access, then scan again. Quit and reopen QRSCAN if macOS requests a relaunch.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
                 LabeledContent("Camera", value: permissions.cameraStatus)
                 Text("Camera access will be requested when camera scanning is implemented. No camera access is requested at launch.")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Section("Screen scan diagnostic") {
-                Text(model.scanStatus).textSelection(.enabled)
-                    .accessibilityLabel("Scan status: " + model.scanStatus)
-                Button(model.scanning ? "Scanning…" : "Scan Screen") { model.scanScreen() }
-                    .disabled(model.scanning)
-                Text("Images are processed locally in memory. This prototype reports counts without opening links or saving images.")
+            Section("Screen scanning") {
+                Text(scanner.status).textSelection(.enabled)
+                    .accessibilityLabel("Scan status: " + scanner.status)
+                Button(scanner.scanning ? "Scanning…" : "Scan Screen") { model.scanScreen() }
+                    .disabled(!scanner.canStart)
+                if scanner.scanning {
+                    Button("Cancel Scan") { scanner.cancel() }
+                }
+                Text("One web QR opens in your default browser. Other content is shown for copying. Images stay in memory and are discarded when results close.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
-        .frame(width: 560, height: 560)
+        .frame(width: 560, height: 640)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             permissions.refresh()
         }

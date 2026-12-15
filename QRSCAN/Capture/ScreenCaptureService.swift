@@ -1,27 +1,30 @@
 import ScreenCaptureKit
 import CoreGraphics
 
-/// Actor keeps Vision's synchronous work off the UI actor. Frames stay in memory.
+/// Capture and synchronous Vision work are isolated from the UI actor.
 actor ScreenCaptureService {
-    struct Report: Sendable {
-        let displays: Int
-        let codes: Int
-    }
-
-    func diagnose() async throws -> Report {
+    func scan() async throws -> ScanBatch {
+        try Task.checkCancellation()
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
         guard !content.displays.isEmpty else { throw CaptureError.noDisplays }
-        var count = 0
+        let ownApps = content.applications.filter { $0.processID == ProcessInfo.processInfo.processIdentifier }
+        var frames: [CapturedFrame] = []
+        // Aggregate every display before routing. Any failure discards partial results.
         for display in content.displays {
-            let filter = SCContentFilter(display: display, excludingWindows: [])
+            try Task.checkCancellation()
+            let filter = SCContentFilter(display: display, excludingApplications: ownApps, exceptingWindows: [])
             let configuration = SCStreamConfiguration()
             configuration.width = CGDisplayPixelsWide(display.displayID)
             configuration.height = CGDisplayPixelsHigh(display.displayID)
             configuration.showsCursor = false
             let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
-            count += try QRDetector().detect(in: image).count
+            try Task.checkCancellation()
+            let codes = try QRDetector().detect(in: image)
+            try Task.checkCancellation()
+            frames.append(CapturedFrame(id: UUID(), displayID: display.displayID,
+                displayBounds: display.frame, image: image, codes: codes))
         }
-        return Report(displays: content.displays.count, codes: count)
+        return ScanBatch(frames: frames)
     }
 
     enum CaptureError: LocalizedError {
