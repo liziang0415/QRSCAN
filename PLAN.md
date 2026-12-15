@@ -1,7 +1,7 @@
 # QRSCAN — macOS QR scanner development plan
 
-Status: milestone 1 implemented locally; remaining acceptance checks are tracked in docs/M1-validation.md.
-Updated: 2026-12-14
+Status: milestone 2 implemented; validation is tracked in docs/M2-validation.md. Milestone-1 minimum-OS and physical-shortcut checks remain open.
+Updated: 2026-12-15
 Source: initial product planning discussion.
 
 ## 1. Goal and confirmed requirements
@@ -177,10 +177,12 @@ Configure required build/test checks where repository settings support them. Kee
 
 ### M2 — Single-result screen scanning
 
-- [ ] Capture all displays once per invocation and decode off the main thread.
-- [ ] Handle zero/one result, URL opening, copyable text, and capture errors.
-- [ ] Add scan cancellation and duplicate-action prevention.
-- [ ] Add fixture tests for decoding and result routing.
+- [x] Capture all displays once per invocation and decode off the main thread.
+- [x] Handle zero/one result, URL opening, copyable text, and capture errors.
+- [x] Add scan cancellation and duplicate-action prevention.
+- [x] Add fixture tests for decoding and result routing.
+
+**Validation:** [M2 evidence and remaining hardware checks](docs/M2-validation.md).
 
 **Done when:** one visible URL QR opens exactly once in the default browser; text is copyable; no-code and permission failures have clear outcomes. Multiple results remain available for the M3 picker and never trigger arbitrary opening.
 

@@ -10,12 +10,17 @@
 		32F47A33053BA25192D1470E /* ShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */; };
 		4668E6EF4333B185C8B0B790 /* QRSCANApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF24D5F8276EFDAAD56849DF /* QRSCANApp.swift */; };
 		558D4ED139193CF0CC44B3A7 /* QRDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB15C64F6FCE990D9209E9D1 /* QRDetectorTests.swift */; };
+		5EFE48FDA68900D16F6E7DE4 /* ScanCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CABA14F707B3D9EAEFBA8439 /* ScanCoordinatorTests.swift */; };
+		63ED8CA25033F6735C138252 /* ScanResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584151482CB34F92302F996 /* ScanResult.swift */; };
 		694D7C1EB9E800D35B267D65 /* QRDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5745D7594C15505C3BB05E7C /* QRDetector.swift */; };
 		829A4D37FC1E32CD25C133D9 /* PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F48B424BD0CFD6836FD75496 /* PermissionService.swift */; };
 		85132548E582A18075F9EB04 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA45600A739C48C0A6A26800 /* AppModel.swift */; };
+		884ED2A5762F884727ED099C /* ResultRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEB77C4C9601E199F9241A3 /* ResultRouterTests.swift */; };
 		AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1467C887412068140A00C0 /* Shortcut.swift */; };
 		B2ED12A75233771DCF8DB998 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8238EB4F32D77D015EE5206A /* SettingsView.swift */; };
+		D2E998C1811FC25F9A0BEFD9 /* ScanCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA6694A4B3BEE51E03A2A3B4 /* ScanCoordinator.swift */; };
 		D75A5983E575FA5B3B08E5AC /* ScreenCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9395148A06E645739997743 /* ScreenCaptureService.swift */; };
+		EB4D06B762E1BC66B913EDE3 /* ScanResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E45B1C67A324CC0890E2A6FD /* ScanResultView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,10 +40,15 @@
 		63EEC922DF50F8E9DB417AFE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8238EB4F32D77D015EE5206A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		9EA3991FDD6CD02CFE2A77BE /* QRSCANTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QRSCANTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9EEB77C4C9601E199F9241A3 /* ResultRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultRouterTests.swift; sourceTree = "<group>"; };
+		AA6694A4B3BEE51E03A2A3B4 /* ScanCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinator.swift; sourceTree = "<group>"; };
 		B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutTests.swift; sourceTree = "<group>"; };
 		BA45600A739C48C0A6A26800 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		CABA14F707B3D9EAEFBA8439 /* ScanCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinatorTests.swift; sourceTree = "<group>"; };
 		DB15C64F6FCE990D9209E9D1 /* QRDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetectorTests.swift; sourceTree = "<group>"; };
 		DF24D5F8276EFDAAD56849DF /* QRSCANApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRSCANApp.swift; sourceTree = "<group>"; };
+		E45B1C67A324CC0890E2A6FD /* ScanResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResultView.swift; sourceTree = "<group>"; };
+		E584151482CB34F92302F996 /* ScanResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResult.swift; sourceTree = "<group>"; };
 		E9395148A06E645739997743 /* ScreenCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureService.swift; sourceTree = "<group>"; };
 		F48B424BD0CFD6836FD75496 /* PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -73,6 +83,7 @@
 		4AF4AE9974773811B4F58635 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				E45B1C67A324CC0890E2A6FD /* ScanResultView.swift */,
 				8238EB4F32D77D015EE5206A /* SettingsView.swift */,
 			);
 			path = UI;
@@ -84,6 +95,7 @@
 				63EEC922DF50F8E9DB417AFE /* Info.plist */,
 				68DB58004B6FFB2FB1E77006 /* App */,
 				0B71D2748AF5EEB2E1ACB414 /* Capture */,
+				EADE487CF3236EA06E44064C /* Coordination */,
 				D3964C3CF2A88AEE92151906 /* Detection */,
 				43A46453AF60B470FCDEFAF9 /* Services */,
 				4AF4AE9974773811B4F58635 /* UI */,
@@ -104,6 +116,8 @@
 			isa = PBXGroup;
 			children = (
 				DB15C64F6FCE990D9209E9D1 /* QRDetectorTests.swift */,
+				9EEB77C4C9601E199F9241A3 /* ResultRouterTests.swift */,
+				CABA14F707B3D9EAEFBA8439 /* ScanCoordinatorTests.swift */,
 				B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */,
 			);
 			path = QRSCANTests;
@@ -124,6 +138,15 @@
 				5745D7594C15505C3BB05E7C /* QRDetector.swift */,
 			);
 			path = Detection;
+			sourceTree = "<group>";
+		};
+		EADE487CF3236EA06E44064C /* Coordination */ = {
+			isa = PBXGroup;
+			children = (
+				AA6694A4B3BEE51E03A2A3B4 /* ScanCoordinator.swift */,
+				E584151482CB34F92302F996 /* ScanResult.swift */,
+			);
+			path = Coordination;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -204,6 +227,9 @@
 				829A4D37FC1E32CD25C133D9 /* PermissionService.swift in Sources */,
 				694D7C1EB9E800D35B267D65 /* QRDetector.swift in Sources */,
 				4668E6EF4333B185C8B0B790 /* QRSCANApp.swift in Sources */,
+				D2E998C1811FC25F9A0BEFD9 /* ScanCoordinator.swift in Sources */,
+				63ED8CA25033F6735C138252 /* ScanResult.swift in Sources */,
+				EB4D06B762E1BC66B913EDE3 /* ScanResultView.swift in Sources */,
 				D75A5983E575FA5B3B08E5AC /* ScreenCaptureService.swift in Sources */,
 				B2ED12A75233771DCF8DB998 /* SettingsView.swift in Sources */,
 				AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */,
@@ -215,6 +241,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				558D4ED139193CF0CC44B3A7 /* QRDetectorTests.swift in Sources */,
+				884ED2A5762F884727ED099C /* ResultRouterTests.swift in Sources */,
+				5EFE48FDA68900D16F6E7DE4 /* ScanCoordinatorTests.swift in Sources */,
 				32F47A33053BA25192D1470E /* ShortcutTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

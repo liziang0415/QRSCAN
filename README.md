@@ -2,15 +2,16 @@
 
 A native macOS menu-bar QR scanner, under development.
 
-## Milestone 1 prototype
+## Milestone 2 prototype
 
-- Menu-bar actions for Scan Screen, Camera Scan, Settings, and Quit.
+- Menu-bar actions for Scan Screen, Cancel Scan, Camera Scan, Settings, and Quit.
 - Configurable global shortcut, default **Control + Shift + Q**, with conflict feedback and saved preferences.
 - Screen-recording permission guidance and camera permission status.
-- On-demand screen capture and QR detection diagnostic that reports counts.
+- Capture all displays once, then open a single valid HTTP/HTTPS QR link in the default browser.
+- Copyable text results, no-code feedback, multiple-code detection, cancellation, and retryable failures.
 - SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
 
-**This is not yet a complete QR scanner.** Browser opening is milestone 2, visual selection is milestone 3, and camera scanning is milestone 4. Camera Scan currently explains that limitation without activating a camera. See [PLAN.md](PLAN.md).
+**Still in development:** visual selection is milestone 3, and camera scanning is milestone 4. Camera Scan currently explains that limitation without activating a camera. See [PLAN.md](PLAN.md).
 
 ## Build and run
 
@@ -28,7 +29,9 @@ Find the QR viewfinder icon in the menu bar. Settings appears on first launch; o
 
 Choose **Scan Screen** or press the shortcut. Grant Screen Recording access to QRSCAN in System Settings when you want to test real screen capture. If macOS requests a relaunch, quit and reopen the same build, then retry. Permissions can be tied to the app's location/signing identity; moving or rebuilding unsigned apps may require permission recovery. QRSCAN does not request Accessibility or Input Monitoring access.
 
-The diagnostic captures connected displays once, decodes locally, and shows the number of decoded QR codes. It does not open links, retain history, write screenshots, or log decoded content. If any display fails, it reports failure rather than a misleading successful total.
+A single valid HTTP/HTTPS URL opens once in your default browser. Text, Wi-Fi payloads, other schemes, malformed URLs, and URLs containing credentials appear as copyable text. Multiple codes never open arbitrarily: dismiss the result and isolate a single code until the milestone-3 picker is implemented. No-code feedback closes automatically after three seconds.
+
+Use **Cancel Scan** in the menu or Settings to discard an in-flight scan. Scans time out after 20 seconds. A failed display invalidates the entire scan, so partial results cannot launch a link. Closing a result releases its content and any retained images. QRSCAN does not retain history, write screenshots, or log decoded content. QRSCAN's own windows are excluded from capture.
 
 ## Tests
 
@@ -40,7 +43,7 @@ xcodebuild build -project QRSCAN.xcodeproj -scheme QRSCAN -configuration Release
 
 Tests generate synthetic QR images in memory and cover URL/Unicode decoding, blank images, separate occurrences of the same payload, shortcut validation/persistence, and real Carbon shortcut conflict/replacement behavior. The shortcut integration tests temporarily reserve Control+Option+Shift+Command+J/K and release them at test completion. They require a logged-in macOS GUI session.
 
-Both architectures compile; running tests on Apple Silicon does not verify Intel runtime behavior. Hardware, screen permissions, and minimum-OS verification are tracked in [docs/M1-validation.md](docs/M1-validation.md).
+Routing/coordinator tests cover malformed URLs, cancellation, stale completions, duplicate triggers, timeouts, browser failures, and retaining multiple-display results. Live screen tests and remaining hardware limitations are recorded in [docs/M2-validation.md](docs/M2-validation.md). Running tests on Apple Silicon does not verify Intel runtime behavior. Minimum-OS checks remain tracked in [docs/M1-validation.md](docs/M1-validation.md).
 
 ## Project maintenance
 

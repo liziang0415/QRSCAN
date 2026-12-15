@@ -1,7 +1,7 @@
 import CoreGraphics
 import Vision
 
-struct DetectedQRCode {
+struct DetectedQRCode: Sendable {
     let payload: String
     let bounds: CGRect
 }

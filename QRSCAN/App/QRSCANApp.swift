@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import Combine
 
 @main
 struct QRSCANApp: App {
@@ -8,21 +9,29 @@ struct QRSCANApp: App {
 }
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var statusItem: NSStatusItem?
     private var settingsWindow: NSWindow?
     private var cameraWindow: NSWindow?
     private var model: AppModel!
+    private var resultWindow: NSPanel?
+    private var resultObservation: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Hosted unit tests must not register shortcuts or alter app preferences.
         guard NSClassFromString("XCTestCase") == nil else { return }
         model = AppModel()
         model.showSettings = { [weak self] in self?.openSettings() }
+        resultObservation = model.scanner.$presentation.sink { [weak self] result in
+            self?.showResult(result)
+        }
+        NotificationCenter.default.addObserver(self, selector: #selector(cancelScan),
+            name: NSApplication.didChangeScreenParametersNotification, object: nil)
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(systemSymbolName: "qrcode.viewfinder", accessibilityDescription: "QRSCAN")
         let menu = NSMenu()
         menu.addItem(action("Scan Screen", #selector(scan)))
+        menu.addItem(action("Cancel Scan", #selector(cancelScan)))
         menu.addItem(action("Camera Scan…", #selector(openCamera)))
         menu.addItem(.separator())
         menu.addItem(action("Settings…", #selector(openSettings)))
@@ -49,7 +58,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func scan() { model.scanScreen() }
+    @objc private func cancelScan() { model.scanner.cancel() }
     @objc private func quit() { NSApplication.shared.terminate(nil) }
+
+    private func showResult(_ result: ScanPresentation?) {
+        resultWindow?.orderOut(nil)
+        resultWindow?.delegate = nil
+        resultWindow = nil
+        guard let result else { return }
+        let panel = NSPanel(contentViewController: NSHostingController(rootView:
+            ScanResultView(result: result, close: { [weak self] in self?.model.scanner.dismiss() },
+                retry: { [weak self] in
+                    self?.model.scanner.dismiss()
+                    self?.scan()
+                })))
+        panel.title = result.title
+        panel.styleMask = [.titled, .closable, .utilityWindow]
+        panel.isReleasedWhenClosed = false
+        panel.hidesOnDeactivate = false
+        panel.delegate = self
+        panel.center()
+        resultWindow = panel
+        if result.kind == .notice {
+            panel.orderFrontRegardless() // Brief feedback without stealing focus.
+        } else {
+            present(panel)
+        }
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow, window === resultWindow else { return }
+        model.scanner.dismiss()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) { model?.scanner.cancel() }
 
     @objc private func openSettings() {
         if settingsWindow == nil {
