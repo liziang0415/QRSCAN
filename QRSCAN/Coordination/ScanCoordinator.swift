@@ -6,7 +6,7 @@ final class ScanCoordinator: ObservableObject {
     @Published private(set) var scanning = false
     @Published private(set) var status = "Ready to scan."
     @Published private(set) var presentation: ScanPresentation?
-    // M3 will use the images and per-display code bounds. Release on dismissal.
+    // Keep frozen frames only while the picker is active.
     private(set) var pendingBatch: ScanBatch?
     private var sessionID: UUID?
     private var task: Task<Void, Never>?
@@ -85,7 +85,26 @@ final class ScanCoordinator: ObservableObject {
     private func complete(_ batch: ScanBatch, session: UUID) {
         guard sessionID == session else { return }
         clearSession() // A session can consume an action only once.
-        switch ResultRouter().route(batch.codes) {
+        let codes = batch.codes
+        if codes.count > 1 {
+            pendingBatch = batch
+            status = "Found \(codes.count) QR codes."
+            presentation = ScanPresentation(kind: .multiple, title: status, message: "Choose a QR code.")
+        } else {
+            route(codes)
+        }
+    }
+
+    func choose(_ choice: QRChoice) {
+        guard let frame = pendingBatch?.frames.first(where: { $0.id == choice.frameID }),
+              frame.codes.indices.contains(choice.index) else { return }
+        let code = frame.codes[choice.index]
+        dismiss() // Synchronously remove every overlay before invoking the browser.
+        route([code])
+    }
+
+    private func route(_ codes: [DetectedQRCode]) {
+        switch ResultRouter().route(codes) {
         case .none:
             status = "No QR code found."
             presentation = ScanPresentation(kind: .notice, title: status, message: "Try a larger, clearer code.")
@@ -99,16 +118,13 @@ final class ScanCoordinator: ObservableObject {
             } else {
                 status = "Couldn’t open the browser."
                 presentation = ScanPresentation(kind: .failure, title: status,
-                    message: "Copy the link below, or check your default browser and scan again.", payload: batch.codes[0].payload)
+                    message: "Copy the link below, or check your default browser and scan again.", payload: codes[0].payload)
             }
         case .text(let payload):
             status = "QR content is ready to copy."
             presentation = ScanPresentation(kind: .text, title: "QR content", message: "This code wasn’t opened as a web link.", payload: payload)
-        case .multiple(let count):
-            pendingBatch = batch
-            status = "Found \(count) QR codes."
-            presentation = ScanPresentation(kind: .multiple, title: status,
-                message: "Nothing was opened. Move unwanted codes off screen and scan again. Visual selection is coming in milestone 3.")
+        case .multiple:
+            assertionFailure("Multiple codes must be selected first")
         }
     }
 }

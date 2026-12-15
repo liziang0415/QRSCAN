@@ -1,6 +1,6 @@
 # QRSCAN — macOS QR scanner development plan
 
-Status: milestone 2 implemented; validation is tracked in docs/M2-validation.md. Milestone-1 minimum-OS and physical-shortcut checks remain open.
+Status: milestone 3 implemented with automated geometry and interaction tests. Physical display checks remain open. Milestone-1 minimum-OS and physical-shortcut checks remain open.
 Updated: 2026-12-15
 Source: initial product planning discussion.
 
@@ -188,10 +188,13 @@ Configure required build/test checks where repository settings support them. Kee
 
 ### M3 — Multiple-code selection
 
-- [ ] Add frozen overlays, numbered outlines, focused previews, and selection.
-- [ ] Implement Tab/Shift-Tab, Enter, Escape, and accessibility labels.
-- [ ] Validate coordinate mapping across displays and scaling factors.
-- [ ] Handle display changes and guarantee overlay cleanup.
+- [x] Add frozen overlays, numbered outlines, focused previews, and selection.
+- [x] Implement Tab/Shift-Tab, Enter, Escape, and accessibility labels.
+- [x] Test point mapping for negative origins, portrait displays, and 1× / 2× scaling.
+- [ ] Verify alignment on physical mixed-scale monitors.
+- [x] Handle display changes and guarantee overlay cleanup.
+
+See [picker verification](docs/M3-validation.md).
 
 **Done when:** selecting any visible code on supported display configurations opens or shows only that result; cancellation leaves no overlay or pending browser action.
 
