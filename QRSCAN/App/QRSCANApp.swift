@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var settingsWindow: NSWindow?
     private var cameraWindow: NSWindow?
     private var model: AppModel!
+    private var picker: QRPicker?
     private var resultWindow: NSPanel?
     private var resultObservation: AnyCancellable?
 
@@ -62,10 +63,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func quit() { NSApplication.shared.terminate(nil) }
 
     private func showResult(_ result: ScanPresentation?) {
+        picker?.close()
+        picker = nil
         resultWindow?.orderOut(nil)
         resultWindow?.delegate = nil
         resultWindow = nil
         guard let result else { return }
+        if result.kind == .multiple, let batch = model.scanner.pendingBatch {
+            let picker = QRPicker(batch: batch, choose: { [weak self] in self?.model.scanner.choose($0) },
+                                  cancel: { [weak self] in self?.cancelScan() })
+            self.picker = picker
+            if picker.show() { return }
+            self.picker = nil
+            showResult(ScanPresentation(kind: .failure, title: "Display layout changed",
+                                        message: "Scan again to use the current displays."))
+            return
+        }
         let panel = NSPanel(contentViewController: NSHostingController(rootView:
             ScanResultView(result: result, close: { [weak self] in self?.model.scanner.dismiss() },
                 retry: { [weak self] in
@@ -89,6 +102,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         guard let window = notification.object as? NSWindow, window === resultWindow else { return }
         model.scanner.dismiss()
+    }
+
+    func applicationDidResignActive(_ notification: Notification) {
+        if picker != nil { cancelScan() }
     }
 
     func applicationWillTerminate(_ notification: Notification) { model?.scanner.cancel() }

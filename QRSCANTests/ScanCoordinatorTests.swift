@@ -130,4 +130,38 @@ final class ScanCoordinatorTests: XCTestCase {
         XCTAssertTrue(scanner.canStart)
         scanner.dismiss()
     }
+    func testOnlyCurrentChoiceCanRouteAndOnlyOnce() async throws {
+        let value = try batch(["hello", "https://example.com/selected"])
+        let stale = try batch(["old", "https://example.com/stale"])
+        var opened: [URL] = []
+        let scanner = ScanCoordinator(capture: { value }, openURL: { opened.append($0); return true })
+        scanner.start()
+        try await waitUntil { scanner.presentation?.kind == .multiple }
+        scanner.choose(QRChoice.ordered(in: stale)[1])
+        XCTAssertTrue(opened.isEmpty)
+        let choice = try XCTUnwrap(QRChoice.ordered(in: value).first { $0.index == 1 })
+        scanner.choose(choice)
+        scanner.choose(choice)
+        XCTAssertEqual(opened.map(\.absoluteString), ["https://example.com/selected"])
+        XCTAssertNil(scanner.pendingBatch)
+        XCTAssertNil(scanner.presentation)
+        scanner.start()
+        try await waitUntil { scanner.presentation?.kind == .multiple }
+        scanner.choose(try XCTUnwrap(QRChoice.ordered(in: value).first { $0.index == 0 }))
+        XCTAssertEqual(scanner.presentation?.payload, "hello")
+        XCTAssertNil(scanner.pendingBatch)
+        XCTAssertEqual(opened.count, 1)
+    }
+
+    func testDisplayChangeCancellationInvalidatesSelection() async throws {
+        let value = try batch(["hello", "https://example.com/selected"])
+        let scanner = ScanCoordinator(capture: { value }, openURL: { _ in XCTFail("Unexpected open"); return false })
+        scanner.start()
+        try await waitUntil { scanner.presentation?.kind == .multiple }
+        scanner.cancel()
+        scanner.choose(QRChoice.ordered(in: value)[1])
+        XCTAssertNil(scanner.pendingBatch)
+        XCTAssertNil(scanner.presentation)
+        XCTAssertTrue(scanner.canStart)
+    }
 }

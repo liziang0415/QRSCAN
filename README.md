@@ -2,7 +2,7 @@
 
 A native macOS menu-bar QR scanner, under development.
 
-## Milestone 2 prototype
+## Milestone 3 prototype
 
 - Menu-bar actions for Scan Screen, Cancel Scan, Camera Scan, Settings, and Quit.
 - Configurable global shortcut, default **Control + Shift + Q**, with conflict feedback and saved preferences.
@@ -11,7 +11,7 @@ A native macOS menu-bar QR scanner, under development.
 - Copyable text results, no-code feedback, multiple-code detection, cancellation, and retryable failures.
 - SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
 
-**Still in development:** visual selection is milestone 3, and camera scanning is milestone 4. Camera Scan currently explains that limitation without activating a camera. See [PLAN.md](PLAN.md).
+Camera scanning is planned for milestone 4. Camera Scan currently explains that limitation without activating a camera. See [PLAN.md](PLAN.md).
 
 ## Build and run
 
@@ -29,9 +29,17 @@ Find the QR viewfinder icon in the menu bar. Settings appears on first launch; o
 
 Choose **Scan Screen** or press the shortcut. Grant Screen Recording access to QRSCAN in System Settings when you want to test real screen capture. If macOS requests a relaunch, quit and reopen the same build, then retry. Permissions can be tied to the app's location/signing identity; moving or rebuilding unsigned apps may require permission recovery. QRSCAN does not request Accessibility or Input Monitoring access.
 
-A single valid HTTP/HTTPS URL opens once in your default browser. Text, Wi-Fi payloads, other schemes, malformed URLs, and URLs containing credentials appear as copyable text. Multiple codes never open arbitrarily: dismiss the result and isolate a single code until the milestone-3 picker is implemented. No-code feedback closes automatically after three seconds.
+A single valid HTTP/HTTPS URL opens once in your default browser. Text, Wi-Fi payloads, other schemes, malformed URLs, and URLs containing credentials appear as copyable text. When several codes appear, click a numbered outline on the frozen screen. Use **Tab** or **Shift-Tab** to move between codes, **Return** to choose, and **Escape** to cancel. Hovering over a target updates the preview. No-code feedback closes automatically after three seconds.
 
 Use **Cancel Scan** in the menu or Settings to discard an in-flight scan. Scans time out after 20 seconds. A failed display invalidates the entire scan, so partial results cannot launch a link. Closing a result releases its content and any retained images. QRSCAN does not retain history, write screenshots, or log decoded content. QRSCAN's own windows are excluded from capture.
+
+## Try the picker
+
+Run `swift scripts/make-fixtures.swift` from the project directory and open `/tmp/codex-qrscan-fixtures/qrscan-multiple.png` in Preview. Choose **Scan Screen**. The two example.com links have different paths. Check the preview before selecting one.
+
+![Numbered QR targets with the first link selected](docs/M3-picker.png)
+
+See [picker verification](docs/M3-validation.md) for coverage and remaining hardware checks.
 
 ## Tests
 
