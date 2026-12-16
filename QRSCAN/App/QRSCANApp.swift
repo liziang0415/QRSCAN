@@ -11,25 +11,43 @@ struct QRSCANApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var statusItem: NSStatusItem?
+    private var welcomeWindow: NSWindow?
     private var settingsWindow: NSWindow?
     private var cameraWindow: NSWindow?
     private var model: AppModel!
     private var picker: QRPicker?
     private var resultWindow: NSPanel?
+    private var scanObservation: AnyCancellable?
+    private var cameraObservation: AnyCancellable?
     private var resultObservation: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Hosted unit tests must not register shortcuts or alter app preferences.
         guard NSClassFromString("XCTestCase") == nil else { return }
         model = AppModel()
-        model.lifecycle.accessNeeded = { [weak self] in self?.openSettings() }
+        model.lifecycle.accessNeeded = { [weak self] in self?.showPermissions() }
+        cameraObservation = model.camera.$phase.sink { [weak self] phase in
+            guard let self else { return }
+            if phase == .live {
+                model.permissions.refresh()
+                model.permissions.didStartCamera()
+            } else if phase == .denied {
+                model.permissions.refresh()
+            }
+        }
         resultObservation = model.scanner.$presentation.sink { [weak self] result in
             self?.showResult(result)
         }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(systemSymbolName: "qrcode.viewfinder", accessibilityDescription: "QRSCAN")
         let menu = NSMenu()
-        menu.addItem(action("Scan Screen", #selector(scan)))
+        let scanItem = action("Scan Screen", #selector(scan))
+        scanObservation = model.scanner.$scanning.sink { [weak self] scanning in
+            if scanning { self?.welcomeWindow?.close() }
+            scanItem.title = scanning ? "Scanning…" : "Scan Screen"
+            scanItem.action = scanning ? nil : #selector(AppDelegate.scan)
+        }
+        menu.addItem(scanItem)
         menu.addItem(action("Cancel Scan", #selector(cancelCurrentScan)))
         menu.addItem(action("Camera Scan…", #selector(openCamera)))
         menu.addItem(.separator())
@@ -38,15 +56,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(action("Quit QRSCAN", #selector(quit)))
         item.menu = menu
         statusItem = item
-        if !UserDefaults.standard.bool(forKey: "hasLaunched") || model.shortcutFailed {
+        if model.takeFirstLaunch() {
+            let view = WelcomeView(model: model, screen: { [weak self] in self?.scan() },
+                camera: { [weak self] in self?.openCamera() },
+                later: { [weak self] in self?.welcomeWindow?.close() })
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+            window.titlebarAppearsTransparent = true
+            window.title = "QRSCAN"
+            window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
+            window.isReleasedWhenClosed = false
+            window.delegate = self
+            window.center()
+            welcomeWindow = window
+            present(window)
+        } else if model.shortcutError != nil {
             openSettings()
-            UserDefaults.standard.set(true, forKey: "hasLaunched")
         }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         guard model != nil else { return false }
-        openSettings()
+        if let welcomeWindow { present(welcomeWindow) } else { openSettings() }
         return true
     }
 
@@ -56,7 +86,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         return item
     }
 
-    @objc private func scan() { model.scanScreen() }
+    @objc private func scan() {
+        welcomeWindow?.close()
+        model.scanScreen()
+    }
     @objc private func cancelScan() { model.scanner.cancel() }
     @objc private func cancelCurrentScan() {
         model.camera.pause()
@@ -104,7 +137,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else { return }
-        if window === cameraWindow {
+        if window === welcomeWindow {
+            welcomeWindow = nil
+        } else if window === settingsWindow {
+            model.stopRecording()
+        } else if window === cameraWindow {
             model.camera.reset()
             model.permissions.refresh()
         } else if window === resultWindow {
@@ -125,16 +162,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if notification.object as? NSWindow === cameraWindow { model.camera.pause() }
     }
 
+    private func showPermissions() {
+        model.page = .permissions
+        openSettings()
+    }
+
     @objc private func openSettings() {
+        welcomeWindow?.close()
+        model.permissions.refresh()
+        model.login.refresh()
         if settingsWindow == nil {
-            settingsWindow = makeWindow(title: "QRSCAN Settings", view: SettingsView(model: model))
+            let view = SettingsView(model: model, openCamera: { [weak self] in self?.openCamera() })
+            let window = SettingsWindow(contentViewController: NSHostingController(rootView: view))
+            window.model = model
+            window.titlebarAppearsTransparent = true
+            window.title = "QRSCAN Settings"
+            window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
+            window.isReleasedWhenClosed = false
+            window.delegate = self
+            window.center()
+            settingsWindow = window
         }
         present(settingsWindow!)
     }
 
     @objc private func openCamera() {
+        welcomeWindow?.close()
         if cameraWindow == nil {
-            let view = CameraView(camera: model.camera, close: { [weak self] in self?.cameraWindow?.close() })
+            let view = CameraView(camera: model.camera, permissions: { [weak self] in self?.showPermissions() },
+                                  close: { [weak self] in self?.cameraWindow?.close() })
             let window = CameraWindow(contentViewController: NSHostingController(rootView: view))
             window.camera = model.camera
             window.title = "Camera Scan"
@@ -145,16 +201,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             cameraWindow = window
         }
         present(cameraWindow!)
-        if model.camera.phase == .idle { model.camera.start() }
-    }
-
-    private func makeWindow<Content: View>(title: String, view: Content) -> NSWindow {
-        let window = NSWindow(contentViewController: NSHostingController(rootView: view))
-        window.title = title
-        window.styleMask = [.titled, .closable, .miniaturizable]
-        window.isReleasedWhenClosed = false
-        window.center()
-        return window
+        switch model.camera.phase {
+        case .idle, .paused, .denied: model.camera.start()
+        default: break
+        }
     }
 
     private func present(_ window: NSWindow) {

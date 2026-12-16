@@ -10,11 +10,9 @@ on:
         description: Use the protected Developer ID environment on a version tag
 permissions:
   contents: read
-env:
-  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
 jobs:
   preview:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/setup-python@v6
         with:
@@ -32,7 +30,7 @@ jobs:
     needs: preview
     if: inputs.notarize && startsWith(github.ref, 'refs/tags/v')
     environment: developer-id
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/setup-python@v6
         with:

@@ -8,7 +8,9 @@ final class PermissionService: ObservableObject {
     private let checkScreen: () -> Bool
     private let askScreen: () -> Void
     private let checkCamera: () -> AVAuthorizationStatus
-    private var requestedScreen = false
+    @Published private(set) var requestedScreen = false
+    @Published private(set) var retryScreen = false
+    @Published private(set) var retryCamera = false
 
     init(checkScreen: @escaping () -> Bool = { CGPreflightScreenCaptureAccess() },
          askScreen: @escaping () -> Void = { _ = CGRequestScreenCaptureAccess() },
@@ -30,9 +32,15 @@ final class PermissionService: ObservableObject {
     }
 
     func refresh() {
+        let wasGranted = screenGranted
         screenGranted = checkScreen()
+        if requestedScreen || (wasGranted && !screenGranted) { retryScreen = true }
         if screenGranted { requestedScreen = false }
+        let previous = cameraAuthorization
         cameraAuthorization = checkCamera()
+        if cameraAuthorization == .denied || (previous == .authorized && cameraAuthorization != .authorized) {
+            retryCamera = true
+        }
     }
 
     func requestScreen(explicit: Bool = true) {
@@ -40,6 +48,13 @@ final class PermissionService: ObservableObject {
         requestedScreen = true
         askScreen()
         refresh()
+    }
+
+    func didStartScreen() { retryScreen = false }
+    func didStartCamera() { retryCamera = false }
+
+    func openCameraSettings() {
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")!)
     }
 
     func openScreenSettings() {

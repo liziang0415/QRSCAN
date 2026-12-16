@@ -3,6 +3,7 @@ import AppKit
 
 struct CameraView: View {
     @ObservedObject var camera: CameraModel
+    let permissions: () -> Void
     let close: () -> Void
     @State private var copied = false
 
@@ -66,9 +67,7 @@ struct CameraView: View {
                                 .frame(height: 44)
                         } else { Text(result.message).lineLimit(1) }
                     case .denied:
-                        Button("Open Camera Settings") {
-                            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")!)
-                        }
+                        Button("Review Permissions", action: permissions)
                     default: Text("Camera off").foregroundStyle(.secondary)
                     }
                 }

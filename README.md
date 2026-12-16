@@ -31,11 +31,33 @@ If macOS cannot verify the developer, follow [Apple’s instructions](https://su
 - Copyable text results, no-code feedback, multiple-code detection, cancellation, and retryable failures.
 - SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
 
+## First launch and Settings (0.2.0 development build)
+
+The v0.1.1 download above still uses the original Settings form. [Build this branch](#build-and-run) for the redesigned controls. Build with Xcode 26 or newer to see native Liquid Glass on macOS 26 and later. Earlier systems use standard bordered controls.
+
+On a new installation, choose **Scan Screen** or **Camera Scan** to request only the access you need. **Set Up Later** dismisses the introduction. Existing installations skip it. Open the QR viewfinder in the menu bar and choose **Settings** at any time.
+
+![QRSCAN welcome screen](docs/settings/welcome.png)
+
+### General
+
+Click the shortcut or press **Command-R** in General. Hold Control or Command, optionally add Shift or Option, and press a letter. QRSCAN uses the physical US key position. A successful registration saves immediately. Escape cancels. If a replacement conflicts, the previous shortcut stays active. **Reset to Default** restores Control-Shift-Q.
+
+![General settings](docs/settings/general.png)
+
+### Permissions and About
+
+Under **Permissions**, check Screen Recording and Camera separately. If denied, open System Settings from the affected row. Return to QRSCAN and select **Try Again** when available. Relaunch if macOS asks. Granting access alone never starts a new scan.
+
+![Permission controls in dark mode](docs/settings/permissions.png)
+
+[About](docs/settings/about.png) shows the version, build, preview status, privacy summary and release notes. See [M7 verification](docs/M7-validation.md) for the test checklist.
+
 ## Shortcuts and startup
 
 Hold the screen shortcut for one scan. Release it before scanning again. In a result window, press **Shift-Command-C** to copy the whole payload or **Command-R** to scan again. Escape cancels a picker or closes a result.
 
-In **Settings → Startup**, turn on **Launch QRSCAN at login** if desired. Approve it in Login Items if macOS asks. For a stable login item, use an installed app at a fixed path.
+In **Settings → General** (Startup in v0.1.1), turn on **Launch QRSCAN at login** if desired. Approve it in Login Items if macOS asks. For a stable login item, use an installed app at a fixed path.
 
 Sleep and session switching cancel scans and pause the camera. After wake, start a new scan explicitly. Switching Spaces or changing displays cancels an active screen capture or picker. See [measurements and remaining checks](docs/M5-validation.md).
 
@@ -45,7 +67,7 @@ Choose **Camera Scan** from the menu bar and allow camera access when prompted. 
 
 A single web link opens automatically. Other content is available to copy. Multiple codes freeze the preview so you can click a number or use Tab, Shift-Tab and Return. Escape cancels. The camera stops after detection. Choose **Scan Again** to restart it.
 
-Closing or minimizing the window stops capture. Starting a screen scan pauses live camera scanning. Finish or cancel an active choice first. If access is denied, use **Open Camera Settings**, grant access and try again. Relaunch if macOS asks.
+Closing or minimizing the window stops capture. Starting a screen scan pauses live camera scanning. Finish or cancel an active choice first. If access is denied, use **Review Permissions** and then **Open System Settings** (Open Camera Settings in v0.1.1), grant access and try again. Relaunch if macOS asks.
 
 ![Camera picker rendered with a synthetic frame](docs/M4-camera.png)
 
@@ -65,13 +87,13 @@ open build/Build/Products/Debug/QRSCAN.app
 
 ## Screen Scan
 
-Find the QR viewfinder icon in the menu bar. Settings appears on first launch; opening the app again also brings Settings forward. Choose the shortcut letter by its US physical key position and include Control or Command. Apply saves it only after successful registration; a conflicting replacement keeps the previous shortcut.
+Find the QR viewfinder icon in the menu bar. Opening the app again brings Settings forward after onboarding.
 
 Choose **Scan Screen** or press the shortcut. Grant Screen Recording access to QRSCAN in System Settings when you want to test real screen capture. If macOS requests a relaunch, quit and reopen the same build, then retry. Permissions can be tied to the app's location/signing identity; moving or rebuilding unsigned apps may require permission recovery. QRSCAN does not request Accessibility or Input Monitoring access.
 
 A single valid HTTP/HTTPS URL opens once in your default browser. Text, Wi-Fi payloads, other schemes, malformed URLs, and URLs containing credentials appear as copyable text. When several codes appear, click a numbered outline on the frozen screen. Use **Tab** or **Shift-Tab** to move between codes, **Return** to choose, and **Escape** to cancel. Hovering over a target updates the preview. No-code feedback closes automatically after three seconds.
 
-Use **Cancel Scan** in the menu or Settings to discard an in-flight scan. Scans time out after 20 seconds. A failed display invalidates the entire scan, so partial results cannot launch a link. Closing a result releases its content and any retained images. QRSCAN does not retain history, write screenshots, or log decoded content. QRSCAN's own windows are excluded from capture.
+Use **Cancel Scan** in the menu to discard an in-flight scan. Scans time out after 20 seconds. A failed display invalidates the entire scan, so partial results cannot launch a link. Closing a result releases its content and any retained images. QRSCAN does not retain history, write screenshots, or log decoded content. QRSCAN's own windows are excluded from capture.
 
 ## Try the picker
 
@@ -102,4 +124,4 @@ brew install xcodegen
 xcodegen generate
 ```
 
-CI uses macOS 15 with Xcode 16.4, runs tests and verifies a universal DMG. See [packaging and validation](docs/M6-validation.md). This public repository has no license.
+CI runs tests and verifies universal DMGs on macOS 15 with Xcode 16.4 and macOS 26 with the current runner toolchain. See [packaging and validation](docs/M6-validation.md). This public repository has no license.
