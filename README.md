@@ -2,7 +2,7 @@
 
 A native macOS menu-bar QR scanner, under development.
 
-## Milestone 3 prototype
+## Milestone 4 prototype
 
 - Menu-bar actions for Scan Screen, Cancel Scan, Camera Scan, Settings, and Quit.
 - Configurable global shortcut, default **Control + Shift + Q**, with conflict feedback and saved preferences.
@@ -11,7 +11,17 @@ A native macOS menu-bar QR scanner, under development.
 - Copyable text results, no-code feedback, multiple-code detection, cancellation, and retryable failures.
 - SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
 
-Camera scanning is planned for milestone 4. Camera Scan currently explains that limitation without activating a camera. See [PLAN.md](PLAN.md).
+## Camera Scan
+
+Choose **Camera Scan** from the menu bar and allow camera access when prompted. Hold a printed QR or a phone displaying a code in front of the built-in MacBook camera. No microphone or screen recording permission is needed for this mode.
+
+A single web link opens automatically. Other content is available to copy. Multiple codes freeze the preview so you can click a number or use Tab, Shift-Tab and Return. Escape cancels. The camera stops after detection. Choose **Scan Again** to restart it.
+
+Closing or minimizing the window stops capture. Starting a screen scan pauses live camera scanning. Finish or cancel an active choice first. If access is denied, use **Open Camera Settings**, grant access and try again. Relaunch if macOS asks.
+
+![Camera picker rendered with a synthetic frame](docs/M4-camera.png)
+
+[Camera validation](docs/M4-validation.md) covers the automated checks and remaining hardware tests. See [PLAN.md](PLAN.md) for the next milestone.
 
 ## Build and run
 

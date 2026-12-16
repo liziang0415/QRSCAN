@@ -8,6 +8,7 @@ final class AppModel: ObservableObject {
     @Published var shortcutFailed = false
     let permissions = PermissionService()
     let shortcuts = ShortcutService()
+    let camera = CameraModel(openURL: { NSWorkspace.shared.open($0) })
     let scanner: ScanCoordinator
     var showSettings: (() -> Void)?
 
@@ -18,6 +19,7 @@ final class AppModel: ObservableObject {
            let saved = try? JSONDecoder().decode(Shortcut.self, from: data), saved.isValid {
             shortcut = saved
         } else { shortcut = Shortcut() }
+        camera.canStart = { [weak scanner] in scanner?.canStart == true }
         shortcuts.onPress = { [weak self] in
             // Carbon's application event target runs on the main thread.
             MainActor.assumeIsolated { self?.scanScreen() }
@@ -40,6 +42,8 @@ final class AppModel: ObservableObject {
 
     func scanScreen() {
         guard scanner.canStart else { return }
+        guard camera.phase != .selecting else { return }
+        camera.pause()
         permissions.refresh()
         guard permissions.screenGranted else {
             showSettings?()

@@ -1,7 +1,7 @@
 # QRSCAN — macOS QR scanner development plan
 
-Status: milestone 3 implemented with automated geometry and interaction tests. Physical display checks remain open. Milestone-1 minimum-OS and physical-shortcut checks remain open.
-Updated: 2026-12-15
+Status: milestone 4 implemented with synthetic camera tests. Physical camera and display checks remain open.
+Updated: 2026-12-16
 Source: initial product planning discussion.
 
 ## 1. Goal and confirmed requirements
@@ -200,10 +200,14 @@ See [picker verification](docs/M3-validation.md).
 
 ### M4 — Camera mode
 
-- [ ] Add permission flow, built-in camera preview, and bounded frame processing.
-- [ ] Reuse decoding and result routing.
-- [ ] Freeze successful frames, select multiple codes, and add Scan Again.
-- [ ] Stop sessions on close and recover from camera interruptions.
+- [x] Add permission flow, built-in camera preview, and bounded frame processing.
+- [x] Reuse decoding and result routing.
+- [x] Freeze successful frames, select multiple codes, and add Scan Again.
+- [x] Stop sessions on close and recover from camera interruptions.
+
+- [ ] Verify printed and phone-displayed codes and camera release on MacBook hardware.
+
+See [camera verification](docs/M4-validation.md) and [issue #6](https://github.com/liziang0415/QRSCAN/issues/6).
 
 **Done when:** printed and phone-displayed codes scan, a stationary code cannot repeatedly open tabs, and closing the window releases the camera.
 

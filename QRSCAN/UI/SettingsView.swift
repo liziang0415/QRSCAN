@@ -49,7 +49,7 @@ struct SettingsView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 LabeledContent("Camera", value: permissions.cameraStatus)
-                Text("Camera access will be requested when camera scanning is implemented. No camera access is requested at launch.")
+                Text("Choose Camera Scan from the menu bar to use the built-in camera.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Screen scanning") {

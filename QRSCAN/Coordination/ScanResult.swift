@@ -16,7 +16,7 @@ struct ScanBatch: Sendable {
 }
 
 struct ScanPresentation: Equatable {
-    enum Kind { case notice, text, multiple, failure }
+    enum Kind { case notice, text, multiple, failure, opened }
     let kind: Kind
     let title: String
     let message: String
@@ -37,6 +37,19 @@ struct ResultRouter {
         let payload = codes[0].payload
         guard let url = webURL(payload) else { return .text(payload) }
         return .web(url)
+    }
+
+    func perform(_ code: DetectedQRCode, openURL: (URL) -> Bool) -> ScanPresentation {
+        guard case .web(let url) = route([code]) else {
+            return ScanPresentation(kind: .text, title: "QR content",
+                message: "QR content is ready to copy.", payload: code.payload)
+        }
+        guard openURL(url) else {
+            return ScanPresentation(kind: .failure, title: "Couldn’t open the browser.",
+                message: "Copy the link or check your default browser and scan again.", payload: code.payload)
+        }
+        return ScanPresentation(kind: .opened, title: "Opened QR link in your default browser.",
+                                message: url.host ?? "")
     }
 
     func webURL(_ payload: String) -> URL? {

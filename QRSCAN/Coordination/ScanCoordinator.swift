@@ -104,27 +104,17 @@ final class ScanCoordinator: ObservableObject {
     }
 
     private func route(_ codes: [DetectedQRCode]) {
-        switch ResultRouter().route(codes) {
-        case .none:
+        if codes.isEmpty {
             status = "No QR code found."
             presentation = ScanPresentation(kind: .notice, title: status, message: "Try a larger, clearer code.")
             noticeTask = Task { [weak self] in
                 do { try await Task.sleep(nanoseconds: 3_000_000_000) } catch { return }
                 self?.dismiss()
             }
-        case .web(let url):
-            if openURL(url) {
-                status = "Opened QR link in your default browser."
-            } else {
-                status = "Couldn’t open the browser."
-                presentation = ScanPresentation(kind: .failure, title: status,
-                    message: "Copy the link below, or check your default browser and scan again.", payload: codes[0].payload)
-            }
-        case .text(let payload):
-            status = "QR content is ready to copy."
-            presentation = ScanPresentation(kind: .text, title: "QR content", message: "This code wasn’t opened as a web link.", payload: payload)
-        case .multiple:
-            assertionFailure("Multiple codes must be selected first")
+            return
         }
+        let result = ResultRouter().perform(codes[0], openURL: openURL)
+        status = result.kind == .text ? result.message : result.title
+        if result.kind != .opened { presentation = result }
     }
 }
