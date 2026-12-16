@@ -19,11 +19,13 @@
 		63ED8CA25033F6735C138252 /* ScanResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584151482CB34F92302F996 /* ScanResult.swift */; };
 		694D7C1EB9E800D35B267D65 /* QRDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5745D7594C15505C3BB05E7C /* QRDetector.swift */; };
 		72F161487ABD98DC2F33BECE /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE1D4B7C7443876CE0E5700 /* CameraView.swift */; };
+		806B7CACB004B1B1A2D4EF16 /* UpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE6E089A7CF1A9AC920E1EB /* UpdateTests.swift */; };
 		829A4D37FC1E32CD25C133D9 /* PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F48B424BD0CFD6836FD75496 /* PermissionService.swift */; };
 		85132548E582A18075F9EB04 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA45600A739C48C0A6A26800 /* AppModel.swift */; };
 		884ED2A5762F884727ED099C /* ResultRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEB77C4C9601E199F9241A3 /* ResultRouterTests.swift */; };
 		8B5D20CF19882AF9E93E883C /* QRPickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE68E24D8224590184051448 /* QRPickerTests.swift */; };
 		8E9DA9ED9F96E31914A2A5F0 /* WindowStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89B89337CCE03171E1B50BA /* WindowStyle.swift */; };
+		8F8C6D0E388668BBF7A16F6F /* UpdateFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29F00FAA5CD0E11C367607A /* UpdateFeed.swift */; };
 		8FC70A603F2F30B8EA9B26B0 /* ReliabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E784CA93831C9409898B146F /* ReliabilityTests.swift */; };
 		985A531D8E510F469DD2AC92 /* QRSCAN.icns in Resources */ = {isa = PBXBuildFile; fileRef = F2CAF63C6E75725A7B4D0F0B /* QRSCAN.icns */; };
 		AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1467C887412068140A00C0 /* Shortcut.swift */; };
@@ -32,9 +34,11 @@
 		D2E998C1811FC25F9A0BEFD9 /* ScanCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA6694A4B3BEE51E03A2A3B4 /* ScanCoordinator.swift */; };
 		D34C2FA65343EDD5530AE2CC /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F228BC0DDC17C818B2C7889 /* WelcomeView.swift */; };
 		D75A5983E575FA5B3B08E5AC /* ScreenCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9395148A06E645739997743 /* ScreenCaptureService.swift */; };
+		DC8C20B029E7A0E0C380F09E /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62E9048905AAAF7B10CE6673 /* UpdateChecker.swift */; };
 		DD41238B820D1A9C2C3B7983 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D2D888493A88A9902E8DBA7 /* LoginItem.swift */; };
 		EB4D06B762E1BC66B913EDE3 /* ScanResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E45B1C67A324CC0890E2A6FD /* ScanResultView.swift */; };
 		F551EBA8D507FCE3F48080C4 /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23228320E292E3936D78AA88 /* CameraModel.swift */; };
+		FA84A46D856259A17C4ABE43 /* AboutSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64616876F1DC37029190FD96 /* AboutSettings.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,7 +61,10 @@
 		4D2D888493A88A9902E8DBA7 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		5745D7594C15505C3BB05E7C /* QRDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetector.swift; sourceTree = "<group>"; };
 		5F1467C887412068140A00C0 /* Shortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcut.swift; sourceTree = "<group>"; };
+		62E9048905AAAF7B10CE6673 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		63EEC922DF50F8E9DB417AFE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		64616876F1DC37029190FD96 /* AboutSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettings.swift; sourceTree = "<group>"; };
+		6BE6E089A7CF1A9AC920E1EB /* UpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateTests.swift; sourceTree = "<group>"; };
 		6F228BC0DDC17C818B2C7889 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		8238EB4F32D77D015EE5206A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		8969A551F07DF07D924D5A10 /* CameraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraTests.swift; sourceTree = "<group>"; };
@@ -65,6 +72,7 @@
 		9EA3991FDD6CD02CFE2A77BE /* QRSCANTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QRSCANTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9EEB77C4C9601E199F9241A3 /* ResultRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultRouterTests.swift; sourceTree = "<group>"; };
 		AA6694A4B3BEE51E03A2A3B4 /* ScanCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinator.swift; sourceTree = "<group>"; };
+		B29F00FAA5CD0E11C367607A /* UpdateFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateFeed.swift; sourceTree = "<group>"; };
 		B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutTests.swift; sourceTree = "<group>"; };
 		BA45600A739C48C0A6A26800 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		CABA14F707B3D9EAEFBA8439 /* ScanCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinatorTests.swift; sourceTree = "<group>"; };
@@ -106,6 +114,8 @@
 				4D2D888493A88A9902E8DBA7 /* LoginItem.swift */,
 				F48B424BD0CFD6836FD75496 /* PermissionService.swift */,
 				5F1467C887412068140A00C0 /* Shortcut.swift */,
+				62E9048905AAAF7B10CE6673 /* UpdateChecker.swift */,
+				B29F00FAA5CD0E11C367607A /* UpdateFeed.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -113,6 +123,7 @@
 		4AF4AE9974773811B4F58635 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				64616876F1DC37029190FD96 /* AboutSettings.swift */,
 				0FE1D4B7C7443876CE0E5700 /* CameraView.swift */,
 				DAB6CA6C76A69AC5CD4C08B6 /* QRPicker.swift */,
 				E45B1C67A324CC0890E2A6FD /* ScanResultView.swift */,
@@ -158,6 +169,7 @@
 				CABA14F707B3D9EAEFBA8439 /* ScanCoordinatorTests.swift */,
 				3A6EAE3CE43D826598F4DD3A /* SettingsTests.swift */,
 				B5E5E584F4AFA8703F5A063F /* ShortcutTests.swift */,
+				6BE6E089A7CF1A9AC920E1EB /* UpdateTests.swift */,
 			);
 			path = QRSCANTests;
 			sourceTree = "<group>";
@@ -277,6 +289,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA84A46D856259A17C4ABE43 /* AboutSettings.swift in Sources */,
 				85132548E582A18075F9EB04 /* AppModel.swift in Sources */,
 				4EA3AD2F7448040829848377 /* CameraCapture.swift in Sources */,
 				F551EBA8D507FCE3F48080C4 /* CameraModel.swift in Sources */,
@@ -294,6 +307,8 @@
 				D75A5983E575FA5B3B08E5AC /* ScreenCaptureService.swift in Sources */,
 				B2ED12A75233771DCF8DB998 /* SettingsView.swift in Sources */,
 				AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */,
+				DC8C20B029E7A0E0C380F09E /* UpdateChecker.swift in Sources */,
+				8F8C6D0E388668BBF7A16F6F /* UpdateFeed.swift in Sources */,
 				D34C2FA65343EDD5530AE2CC /* WelcomeView.swift in Sources */,
 				8E9DA9ED9F96E31914A2A5F0 /* WindowStyle.swift in Sources */,
 			);
@@ -311,6 +326,7 @@
 				5EFE48FDA68900D16F6E7DE4 /* ScanCoordinatorTests.swift in Sources */,
 				0BEEF90832BA7E5731D6A205 /* SettingsTests.swift in Sources */,
 				32F47A33053BA25192D1470E /* ShortcutTests.swift in Sources */,
+				806B7CACB004B1B1A2D4EF16 /* UpdateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
