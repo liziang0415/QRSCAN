@@ -23,6 +23,7 @@
 		884ED2A5762F884727ED099C /* ResultRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEB77C4C9601E199F9241A3 /* ResultRouterTests.swift */; };
 		8B5D20CF19882AF9E93E883C /* QRPickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE68E24D8224590184051448 /* QRPickerTests.swift */; };
 		8FC70A603F2F30B8EA9B26B0 /* ReliabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E784CA93831C9409898B146F /* ReliabilityTests.swift */; };
+		985A531D8E510F469DD2AC92 /* QRSCAN.icns in Resources */ = {isa = PBXBuildFile; fileRef = F2CAF63C6E75725A7B4D0F0B /* QRSCAN.icns */; };
 		AC7AAC3410B4446069A475BB /* Shortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1467C887412068140A00C0 /* Shortcut.swift */; };
 		B2ED12A75233771DCF8DB998 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8238EB4F32D77D015EE5206A /* SettingsView.swift */; };
 		C1713FA8DC7C694588D76115 /* QRPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB6CA6C76A69AC5CD4C08B6 /* QRPicker.swift */; };
@@ -70,6 +71,7 @@
 		E584151482CB34F92302F996 /* ScanResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResult.swift; sourceTree = "<group>"; };
 		E784CA93831C9409898B146F /* ReliabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReliabilityTests.swift; sourceTree = "<group>"; };
 		E9395148A06E645739997743 /* ScreenCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureService.swift; sourceTree = "<group>"; };
+		F2CAF63C6E75725A7B4D0F0B /* QRSCAN.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = QRSCAN.icns; sourceTree = "<group>"; };
 		F48B424BD0CFD6836FD75496 /* PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -117,6 +119,7 @@
 			isa = PBXGroup;
 			children = (
 				63EEC922DF50F8E9DB417AFE /* Info.plist */,
+				F2CAF63C6E75725A7B4D0F0B /* QRSCAN.icns */,
 				68DB58004B6FFB2FB1E77006 /* App */,
 				0B71D2748AF5EEB2E1ACB414 /* Capture */,
 				EADE487CF3236EA06E44064C /* Coordination */,
@@ -187,6 +190,7 @@
 			buildConfigurationList = 3BC1A80E7E9C8AC360395445 /* Build configuration list for PBXNativeTarget "QRSCAN" */;
 			buildPhases = (
 				19090F6D2136683012DD9DA3 /* Sources */,
+				82101153F337D1C977F21F33 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -247,6 +251,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		82101153F337D1C977F21F33 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				985A531D8E510F469DD2AC92 /* QRSCAN.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		19090F6D2136683012DD9DA3 /* Sources */ = {

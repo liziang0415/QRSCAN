@@ -1,0 +1,14 @@
+format = "UDZO"
+filesystem = "HFS+"
+files = [defines["app"]]
+symlinks = {"Applications": "/Applications"}
+icon = "QRSCAN/QRSCAN.icns"
+background = "packaging/background.png"
+window_rect = ((180, 160), (640, 380))
+icon_locations = {"QRSCAN.app": (166, 210), "Applications": (474, 210)}
+icon_size = 108
+text_size = 14
+show_toolbar = False
+show_sidebar = False
+show_status_bar = False
+show_pathbar = False
