@@ -65,6 +65,7 @@ final class ScanLifecycle: NSObject {
             return
         }
         camera.pause()
+        permissions.didStartScreen()
         scanner.start()
     }
 }

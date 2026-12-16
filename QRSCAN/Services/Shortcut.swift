@@ -1,5 +1,5 @@
 import Carbon
-import Foundation
+import AppKit
 
 struct Shortcut: Codable, Equatable {
     var key: String = "Q"
@@ -16,6 +16,19 @@ struct Shortcut: Codable, Equatable {
         "O": 31, "U": 32, "I": 34, "P": 35, "L": 37,
         "J": 38, "K": 40, "N": 45, "M": 46
     ]
+    static func recorded(keyCode: UInt16, flags: NSEvent.ModifierFlags) -> Shortcut? {
+        guard !flags.contains(.function),
+              let letter = keys.first(where: { $0.value == UInt32(keyCode) })?.key else { return nil }
+        let candidate = Shortcut(key: letter, control: flags.contains(.control), option: flags.contains(.option),
+                                 shift: flags.contains(.shift), command: flags.contains(.command))
+        return candidate.isValid ? candidate : nil
+    }
+
+    var spokenLabel: String {
+        [control ? "Control" : nil, option ? "Option" : nil, shift ? "Shift" : nil,
+         command ? "Command" : nil, key].compactMap { $0 }.joined(separator: " ")
+    }
+
     var isValid: Bool { Self.keys[key] != nil && (control || command) }
     var modifiers: UInt32 {
         UInt32((control ? controlKey : 0) | (option ? optionKey : 0)
