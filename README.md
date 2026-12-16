@@ -1,8 +1,24 @@
 # QRSCAN
 
-A native macOS menu-bar QR scanner, under development.
+Scan QR codes from your displays or built-in camera in the macOS menu bar. **One HTTP or HTTPS link opens automatically** in your default browser. Use trusted codes.
 
-## Milestone 5 prototype
+## Install the v0.1.0 preview
+
+[Download the unnotarized prerelease](https://github.com/liziang0415/QRSCAN/releases/tag/v0.1.0) for macOS 14 or later. The ZIP contains Apple silicon and Intel code. Intel execution and physical camera checks are still pending.
+
+**Gatekeeper may block this ad hoc signed build.** It has no Developer ID signature or Apple notarization. If blocked, [build locally](#build-and-run) or wait for a notarized build.
+
+1. Download the universal ZIP and its matching .sha256 file to Downloads. Run the following in Terminal and check for OK.
+
+   ```sh
+   cd ~/Downloads
+   shasum -a 256 -c QRSCAN-0.1.0-universal-unnotarized.zip.sha256
+   ```
+
+2. Quit any other QRSCAN copy, unzip, drag QRSCAN.app to Applications and open it. Look for the QR viewfinder in the menu bar.
+3. Choose **Scan Screen** or **Camera Scan**. Grant only the requested permission in System Settings → Privacy & Security. Relaunch if prompted. Debug and release builds have separate permissions and preferences.
+
+## Features
 
 - Menu-bar actions for Scan Screen, Cancel Scan, Camera Scan, Settings, and Quit.
 - Configurable global shortcut, default **Control + Shift + Q**, with conflict feedback and saved preferences.
@@ -43,6 +59,8 @@ xcodebuild build -project QRSCAN.xcodeproj -scheme QRSCAN -configuration Debug -
 open build/Build/Products/Debug/QRSCAN.app
 ```
 
+## Screen Scan
+
 Find the QR viewfinder icon in the menu bar. Settings appears on first launch; opening the app again also brings Settings forward. Choose the shortcut letter by its US physical key position and include Control or Command. Apply saves it only after successful registration; a conflicting replacement keeps the previous shortcut.
 
 Choose **Scan Screen** or press the shortcut. Grant Screen Recording access to QRSCAN in System Settings when you want to test real screen capture. If macOS requests a relaunch, quit and reopen the same build, then retry. Permissions can be tied to the app's location/signing identity; moving or rebuilding unsigned apps may require permission recovery. QRSCAN does not request Accessibility or Input Monitoring access.
@@ -80,4 +98,4 @@ brew install xcodegen
 xcodegen generate
 ```
 
-CI uses macOS 15 with Xcode 16.4, runs tests, and compiles both architectures. Public release signing/notarization is deferred. No license has been selected yet; public source visibility alone does not grant an open-source license.
+CI uses macOS 15 with Xcode 16.4, runs tests and verifies a universal ZIP. See [packaging and validation](docs/M6-validation.md). This public repository has no license.

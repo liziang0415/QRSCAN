@@ -1,0 +1,65 @@
+name: Package release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      notarize:
+        type: boolean
+        default: false
+        description: Use the protected Developer ID environment on a version tag
+permissions:
+  contents: read
+env:
+  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+jobs:
+  preview:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/package.sh "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unnotarized-preview
+          if-no-files-found: error
+          path: |
+            build/release/*.zip*
+            docs/releases/${{ github.ref_name }}.md
+  notarize:
+    needs: preview
+    if: inputs.notarize && startsWith(github.ref, 'refs/tags/v')
+    environment: developer-id
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Import signing credentials on ephemeral runner
+        env:
+          CERTIFICATE: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          PASSWORD: ${{ secrets.P12_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          pass=$(openssl rand -hex 32)
+          security create-keychain -p "$pass" "$keychain"
+          security unlock-keychain -p "$pass" "$keychain"
+          security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
+          trap 'rm -f "$RUNNER_TEMP/sign.p12"' EXIT
+          printf '%s' "$CERTIFICATE" | base64 -D > "$RUNNER_TEMP/sign.p12"
+          security import "$RUNNER_TEMP/sign.p12" -k "$keychain" -P "$PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pass" "$keychain" >/dev/null
+          xcrun notarytool store-credentials qrscan-ci --apple-id "$APPLE_ID" --team-id "$TEAM_ID" --password "$APP_PASSWORD"
+      - name: Sign, notarize, staple and verify
+        env:
+          SIGN_IDENTITY: ${{ secrets.SIGN_IDENTITY }}
+          NOTARY_PROFILE: qrscan-ci
+        run: scripts/package.sh "$GITHUB_REF_NAME" notarized
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notarized
+          if-no-files-found: error
+          path: build/release/*-notarized.zip*

@@ -14,7 +14,7 @@ Build a small Mac app that makes scanning a QR code as quick as taking a screens
 - Provide a camera mode with a live MacBook camera preview and QR scanning.
 - Manage development through GitHub, including issues, pull requests, CI, and releases.
 
-This document tracks the work. GitHub repository: https://github.com/liziang0415/QRSCAN (public). No release has been published.
+This document tracks the work. GitHub repository: https://github.com/liziang0415/QRSCAN (public). The [v0.1.0 prerelease](https://github.com/liziang0415/QRSCAN/releases/tag/v0.1.0) is for testing only.
 
 ## 2. Proposed defaults
 
@@ -227,10 +227,12 @@ See [M5 measurements and manual checks](docs/M5-validation.md).
 
 ### M6 — v0.1.0 release
 
-- [ ] Finish README, usage screenshots, setup instructions, and known limitations.
+- [x] Finish README, usage screenshots, setup instructions, and known limitations.
 - [ ] Validate architecture support and installation from the release artifact.
 - [ ] Complete signing/notarization for the public distribution path when credentials are supplied.
-- [ ] Publish a versioned GitHub Release with artifacts and release notes.
+- [x] Publish a versioned GitHub Release with artifacts and release notes (unnotarized prerelease).
+
+See [M6 verification](docs/M6-validation.md) and [issue #10](https://github.com/liziang0415/QRSCAN/issues/10) for remaining installation and hardware tests.
 
 **Done when:** another user can download the intended release artifact, install it, grant permissions, and complete both screen and camera flows using the documentation.
 
@@ -250,6 +252,6 @@ See [M5 measurements and manual checks](docs/M5-validation.md).
 
 Defer QR generation, scan history, cloud sync, OCR, non-QR barcode formats, custom protocol actions, App Store publishing, and automatic updates until after the first release. External camera selection can follow the built-in camera flow.
 
-Repository owner and visibility are settled: liziang0415/QRSCAN, public. Before release publication, settle the final app name, bundle identifier, license, and signing credentials. Remaining milestone-1 acceptance checks are tracked in [issue #1](https://github.com/liziang0415/QRSCAN/issues/1).
+Repository owner and visibility are settled: liziang0415/QRSCAN, public. QRSCAN uses `io.github.liziang0415.QRSCAN` for Release and remains without a license by owner choice. Developer ID credentials are pending. Remaining milestone-1 acceptance checks are tracked in [issue #1](https://github.com/liziang0415/QRSCAN/issues/1).
 
 **First implementation deliverable:** a runnable menu-bar app whose global shortcut captures the screen, decodes a single QR URL, and opens it exactly once in the default browser. Then complete multi-code selection and camera mode in that order.
