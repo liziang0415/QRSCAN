@@ -1,6 +1,8 @@
 # QRSCAN — macOS QR scanner development plan
 
 The [v0.1.1 DMG](https://github.com/liziang0415/QRSCAN/releases/tag/v0.1.1) is available for testing. [M7 Settings](docs/M7-validation.md) is implemented for 0.2.0 with manual acceptance checks open. [Hardware checks](https://github.com/liziang0415/QRSCAN/issues/8) and [distribution checks](https://github.com/liziang0415/QRSCAN/issues/10) remain open.
+[M8 automatic checks](docs/M8-validation.md) are implemented for the 0.3.0 preview. Installation remains manual.
+
 Updated: 2026-12-16
 Source: initial product planning discussion.
 
@@ -272,6 +274,14 @@ The 0.2.0 development build replaces the 560 × 690 form with three compact page
 **Acceptance test.** On a clean launch, start either mode without seeing a prompt for the other. Change a shortcut using only the keyboard, try a conflicting shortcut and relaunch. Verify the last working binding and login preference survive. Test granted, denied and revoked access, VoiceOver, light and dark appearance, and a 1280 × 800 display. No action may be clipped.
 
 ### M8 — Automatic updates
+
+**Implementation status** (see [M8 validation](docs/M8-validation.md) and [issue #15](https://github.com/liziang0415/QRSCAN/issues/15))
+
+- [x] Test two hardened ad hoc Sparkle builds. Both failed library validation before an upgrade could begin.
+- [x] Implement the notification fallback with daily opt-in checks, menu and About controls, preview filtering, reminders and skipping.
+- [x] Verify signed release metadata and the GitHub asset digest. Prepare announcements from a verified public DMG.
+- [ ] Confirm encrypted signing key backup and validate a published announcement from an older build.
+- [ ] Qualify interactive upgrades, scan-safe relaunch and interrupted installation recovery before offering automatic installation.
 
 Keep the GitHub DMG and the current no-fee distribution path. Evaluate [Sparkle 2](https://sparkle-project.org/documentation/) with a signed update archive and a small HTTPS update feed listing eligible releases. The update signature verifies the download for QRSCAN. [Apple Developer ID and notarization](https://developer.apple.com/developer-id/) remain separate work for Gatekeeper.
 

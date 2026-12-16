@@ -47,3 +47,7 @@ case "$mode" in
         spctl --assess --type execute --verbose "$app" ;;
     *) exit 1 ;;
 esac
+# For update announcements, use the app inside the verified image, even after archive cleanup.
+if [[ -n "${4:-}" ]]; then
+    cp "$plist" "$4"
+fi

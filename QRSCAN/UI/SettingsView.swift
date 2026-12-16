@@ -55,7 +55,7 @@ struct SettingsView: View {
             case .general: GeneralSettings(model: model, login: model.login)
             case .permissions:
                 PermissionSettings(permissions: model.permissions, scan: model.scanScreen, openCamera: openCamera)
-            case .about: AboutSettings()
+            case .about: AboutSettings(updates: model.updates)
             }
         }
         .frame(width: 500, height: 372, alignment: .top)
@@ -169,27 +169,5 @@ private struct PermissionSettings: View {
             actions().fixedSize().accessibilityHint("For \(name)")
         }
         .padding(.vertical, 5)
-    }
-}
-
-private struct AboutSettings: View {
-    private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
-    private let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 88, height: 88)
-                .accessibilityHidden(true)
-            Text("QRSCAN").font(.title.bold())
-            Text("Version \(version) (\(build)) · Preview").foregroundStyle(.secondary)
-            Text("Scans run on this Mac. QRSCAN saves no images or scan history. A single web link opens in your default browser.")
-                .multilineTextAlignment(.center).frame(width: 350).padding(.vertical, 6)
-            Link(destination: URL(string: "https://github.com/liziang0415/QRSCAN/releases")!) {
-                Label("Release Notes", systemImage: "arrow.up.right")
-            }
-            .controlSize(.large)
-            .scanControl()
-        }
-        .padding(.top, 8)
     }
 }

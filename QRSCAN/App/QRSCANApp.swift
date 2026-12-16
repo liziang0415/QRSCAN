@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var resultWindow: NSPanel?
     private var scanObservation: AnyCancellable?
     private var cameraObservation: AnyCancellable?
+    private var updateObservation: AnyCancellable?
     private var resultObservation: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -38,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         resultObservation = model.scanner.$presentation.sink { [weak self] result in
             self?.showResult(result)
         }
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.image = NSImage(systemSymbolName: "qrcode.viewfinder", accessibilityDescription: "QRSCAN")
         let menu = NSMenu()
         let scanItem = action("Scan Screen", #selector(scan))
@@ -52,6 +53,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(action("Camera Scan…", #selector(openCamera)))
         menu.addItem(.separator())
         menu.addItem(action("Settings…", #selector(openSettings)))
+        let checkItem = action("Check for Updates…", #selector(checkUpdates))
+        updateObservation = model.updates.$notice.sink { [weak item] notice in
+            checkItem.title = notice.map { "QRSCAN \($0.version) Available…" } ?? "Check for Updates…"
+            let message = notice.map { "QRSCAN \($0.version) available" } ?? "QRSCAN"
+            item?.button?.toolTip = message
+            item?.button?.setAccessibilityLabel(message)
+            item?.button?.imagePosition = .imageLeading
+            item?.button?.title = notice == nil ? "" : "•"
+        }
+        menu.addItem(checkItem)
+        model.updates.scheduleIfNeeded()
         menu.addItem(.separator())
         menu.addItem(action("Quit QRSCAN", #selector(quit)))
         item.menu = menu
@@ -160,6 +172,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func windowDidMiniaturize(_ notification: Notification) {
         if notification.object as? NSWindow === cameraWindow { model.camera.pause() }
+    }
+
+    @objc private func checkUpdates() {
+        model.page = .about
+        openSettings()
+        if model.updates.notice == nil { model.updates.check() }
     }
 
     private func showPermissions() {

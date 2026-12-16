@@ -31,7 +31,7 @@ If macOS cannot verify the developer, follow [Apple’s instructions](https://su
 - Copyable text results, no-code feedback, multiple-code detection, cancellation, and retryable failures.
 - SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
 
-## First launch and Settings (0.2.0 development build)
+## First launch and Settings (0.3.0 development build)
 
 The v0.1.1 download above still uses the original Settings form. [Build this branch](#build-and-run) for the redesigned controls. Build with Xcode 26 or newer to see native Liquid Glass on macOS 26 and later. Earlier systems use standard bordered controls.
 
@@ -51,7 +51,17 @@ Under **Permissions**, check Screen Recording and Camera separately. If denied, 
 
 ![Permission controls in dark mode](docs/settings/permissions.png)
 
-[About](docs/settings/about.png) shows the version, build, preview status, privacy summary and release notes. See [M7 verification](docs/M7-validation.md) for the test checklist.
+See [M7 verification](docs/M7-validation.md) for the Settings checklist.
+
+### Update notifications
+
+The public v0.1.1 release has no update checker. Install the first update-aware DMG manually when it becomes available, or build this branch. In the 0.3.0 development build, choose **Check for Updates…** in the menu bar or **Settings → About**. Daily checks are opt-in. The preview build includes preview releases by default. Switch that off to follow stable releases only.
+
+![About and update preferences](docs/settings/updates.png)
+
+A dot beside the menu-bar icon indicates an available update. Review the signed notes and choose **View Release**, **Remind Me Later** or **Skip This Version**. Manual checks include skipped versions. Checks contact GitHub and never upload scans. QRSCAN does not automatically download, install or relaunch. Check the DMG checksum, quit the old copy, replace it in Applications, eject the DMG and reopen the app.
+
+See [update verification and release instructions](docs/M8-validation.md).
 
 ## Shortcuts and startup
 

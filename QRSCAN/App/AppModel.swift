@@ -21,9 +21,11 @@ final class AppModel: ObservableObject {
     let scanner: ScanCoordinator
     let lifecycle: ScanLifecycle
     let login: LoginItem
+    let updates: UpdateChecker
 
     init(defaults: UserDefaults = .standard, permissions: PermissionService? = nil, login: LoginItem? = nil) {
         self.defaults = defaults
+        updates = UpdateChecker(defaults: defaults)
         self.permissions = permissions ?? PermissionService()
         self.login = login ?? LoginItem()
         let capture = ScreenCaptureService()
