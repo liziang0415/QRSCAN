@@ -1,54 +1,51 @@
-# QRSCAN
+# QRSCAN for Mac
 
-A native macOS menu-bar QR scanner, under development.
+Read a QR code on your screen without reaching for your phone. Press **Control + Shift + Q** to scan all connected displays, or choose **Camera Scan** in the menu bar to read a printed code or one on another device.
 
-## Milestone 1 prototype
+**[Download QRSCAN v0.1.1 for Mac (.dmg, 2.6 MB)](https://github.com/liziang0415/QRSCAN/releases/download/v0.1.1/QRSCAN-0.1.1-universal-unnotarized.dmg)** · [Checksum](https://github.com/liziang0415/QRSCAN/releases/download/v0.1.1/QRSCAN-0.1.1-universal-unnotarized.dmg.sha256) · [Release notes](https://github.com/liziang0415/QRSCAN/releases/tag/v0.1.1)
 
-- Menu-bar actions for Scan Screen, Camera Scan, Settings, and Quit.
-- Configurable global shortcut, default **Control + Shift + Q**, with conflict feedback and saved preferences.
-- Screen-recording permission guidance and camera permission status.
-- On-demand screen capture and QR detection diagnostic that reports counts.
-- SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
+Requires **macOS 14 Sonoma or later**. One download covers Apple silicon and Intel. You can install it without Xcode.
 
-**This is not yet a complete QR scanner.** Browser opening is milestone 2, visual selection is milestone 3, and camera scanning is milestone 4. Camera Scan currently explains that limitation without activating a camera. See [PLAN.md](PLAN.md).
+> [!IMPORTANT]
+> This preview is ad hoc signed and has no Apple notarization. macOS may block it. [Read the installation and security guide](docs/INSTALL.md) before opening it.
 
-## Build and run
+## Install
 
-Requires macOS 14 or later and full Xcode 16.4 or newer. Open `QRSCAN.xcodeproj`, select the **QRSCAN** scheme and **My Mac**, then Run. No third-party runtime dependencies or Apple developer account are needed for local unsigned builds.
+1. Download the **DMG** above. [Verify the download](docs/INSTALL.md#verify-the-download) with the matching checksum.
+2. Open the DMG and drag **QRSCAN** onto **Applications**. Eject the QRSCAN disk in Finder.
+3. Open **Finder → Applications → QRSCAN**. Look for the QR viewfinder near the clock in your Mac’s menu bar. Settings opens on first launch.
 
-From a terminal, if Xcode is installed at `/Applications/Xcode.app`:
+<img src="docs/installer.png" width="560" alt="Finder window with QRSCAN on the left and the Applications shortcut on the right">
 
-```sh
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild build -project QRSCAN.xcodeproj -scheme QRSCAN -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO
-open build/Build/Products/Debug/QRSCAN.app
-```
+[Mac won’t open QRSCAN?](docs/INSTALL.md#when-macos-blocks-launch) · [Can’t find the app?](docs/GUIDE.md#finding-qrscan) · [Permission help](docs/INSTALL.md#allow-a-scan)
 
-Find the QR viewfinder icon in the menu bar. Settings appears on first launch; opening the app again also brings Settings forward. Choose the shortcut letter by its US physical key position and include Control or Command. Apply saves it only after successful registration; a conflicting replacement keeps the previous shortcut.
+## Try your first scan
 
-Choose **Scan Screen** or press the shortcut. Grant Screen Recording access to QRSCAN in System Settings when you want to test real screen capture. If macOS requests a relaunch, quit and reopen the same build, then retry. Permissions can be tied to the app's location/signing identity; moving or rebuilding unsigned apps may require permission recovery. QRSCAN does not request Accessibility or Input Monitoring access.
+**Use trusted codes.** If QRSCAN finds one web link, it opens the link automatically in your default browser. The sample below contains only text.
 
-The diagnostic captures connected displays once, decodes locally, and shows the number of decoded QR codes. It does not open links, retain history, write screenshots, or log decoded content. If any display fails, it reports failure rather than a misleading successful total.
+1. Keep this code visible. Hide any other QR codes on your displays.
+2. Press **Control + Shift + Q** (⌃⇧Q), or click the menu-bar icon and choose **Scan Screen**.
+3. If prompted, allow screen recording for QRSCAN. Reopen the app if macOS asks, then scan again.
 
-## Tests
+<img src="docs/first-scan.png" width="186" alt="Test QR code containing the plain text QRSCAN works!">
 
-```sh
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild test -project QRSCAN.xcodeproj -scheme QRSCAN -destination 'platform=macOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
-xcodebuild build -project QRSCAN.xcodeproj -scheme QRSCAN -configuration Release -derivedDataPath build ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO
-```
+You should see **QR content** with the text `QRSCAN works!`. Choose **Copy** or **Close**. [Open the sample at full size](docs/first-scan.png) if needed.
 
-Tests generate synthetic QR images in memory and cover URL/Unicode decoding, blank images, separate occurrences of the same payload, shortcut validation/persistence, and real Carbon shortcut conflict/replacement behavior. The shortcut integration tests temporarily reserve Control+Option+Shift+Command+J/K and release them at test completion. They require a logged-in macOS GUI session.
+**Prefer the camera?** Open this page on your phone. On your Mac, choose **Camera Scan**, allow camera access and hold the sample up to the built-in camera. Camera mode works without screen recording access.
 
-Both architectures compile; running tests on Apple Silicon does not verify Intel runtime behavior. Hardware, screen permissions, and minimum-OS verification are tracked in [docs/M1-validation.md](docs/M1-validation.md).
+## What happens after a scan?
 
-## Project maintenance
+| QRSCAN finds | What happens |
+| --- | --- |
+| One valid HTTP or HTTPS link | Your default browser opens it once. |
+| Text, Wi-Fi details or another type of link | A result window lets you read and copy it. |
+| Several codes | Click a numbered outline, or use Tab and Return. Escape cancels. |
+| No code | Enlarge the code, keep the full square visible and try again. |
 
-The generated Xcode project and shared scheme are committed. You only need [XcodeGen](https://github.com/yonaskolb/XcodeGen) if changing `project.yml`:
+QRSCAN processes images on your Mac. It keeps no scan history and saves no screenshots or camera frames. Opening a link takes you to the website in your browser.
 
-```sh
-brew install xcodegen
-xcodegen generate
-```
+**[User guide and troubleshooting](docs/GUIDE.md)** · [Update or remove QRSCAN](docs/INSTALL.md#update-or-remove-qrscan) · [Report a problem](https://github.com/liziang0415/QRSCAN/issues/new)
 
-CI uses macOS 15 with Xcode 16.4, runs tests, and compiles both architectures. Public release signing/notarization is deferred. No license has been selected yet; public source visibility alone does not grant an open-source license.
+## For developers
+
+This page describes the downloadable **v0.1.1** preview. The default branch still contains the original diagnostic prototype. To build the scanner described here, use the [v0.1.1 source](https://github.com/liziang0415/QRSCAN/tree/v0.1.1) and [build instructions](docs/DEVELOPMENT.md). See [Contributing](CONTRIBUTING.md) for the review process.
