@@ -16,14 +16,17 @@ jobs:
   preview:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v6
       - run: scripts/package.sh "$GITHUB_REF_NAME"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: unnotarized-preview
           if-no-files-found: error
           path: |
-            build/release/*.zip*
+            build/release/*.dmg*
             docs/releases/${{ github.ref_name }}.md
   notarize:
     needs: preview
@@ -31,7 +34,10 @@ jobs:
     environment: developer-id
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Import signing credentials on ephemeral runner
@@ -58,8 +64,8 @@ jobs:
           SIGN_IDENTITY: ${{ secrets.SIGN_IDENTITY }}
           NOTARY_PROFILE: qrscan-ci
         run: scripts/package.sh "$GITHUB_REF_NAME" notarized
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: notarized
           if-no-files-found: error
-          path: build/release/*-notarized.zip*
+          path: build/release/*-notarized.dmg*

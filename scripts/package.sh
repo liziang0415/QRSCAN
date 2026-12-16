@@ -18,6 +18,8 @@ case "$mode" in
     *) echo "Invalid packaging mode" >&2; exit 1 ;;
 esac
 
+python3 -m venv build/dmg-env
+build/dmg-env/bin/python -m pip install -q -r packaging/requirements.txt
 out="$PWD/build/release"
 mkdir -p "$out"
 stage=$(mktemp -d "$out/staging.XXXXXX")
@@ -29,14 +31,14 @@ xcodebuild archive -quiet -project QRSCAN.xcodeproj -scheme QRSCAN -configuratio
 app="$stage/QRSCAN.app"
 ditto "$archive/Products/Applications/QRSCAN.app" "$app"
 codesign --force --options runtime --entitlements scripts/camera.entitlements "${signing[@]}" "$app"
+dmg="QRSCAN-$version-universal-$mode.dmg"
+build/dmg-env/bin/dmgbuild -s packaging/settings.py -D "app=$app" QRSCAN "$stage/$dmg"
 if [[ "$mode" == notarized ]]; then
-    ditto -c -k --keepParent "$app" "$stage/submission.zip"
-    xcrun notarytool submit "$stage/submission.zip" --keychain-profile "$NOTARY_PROFILE" --wait
-    xcrun stapler staple "$app"
+    codesign "${signing[@]}" "$stage/$dmg"
+    xcrun notarytool submit "$stage/$dmg" --keychain-profile "$NOTARY_PROFILE" --wait
+    xcrun stapler staple "$stage/$dmg"
 fi
-zip="QRSCAN-$version-universal-$mode.zip"
-ditto -c -k --keepParent "$app" "$stage/$zip"
-(cd "$stage" && shasum -a 256 "$zip" > "$zip.sha256")
-scripts/verify-release.sh "$stage/$zip" "$version" "$mode"
-mv "$stage/$zip" "$stage/$zip.sha256" "$out/"
-echo "$out/$zip"
+(cd "$stage" && shasum -a 256 "$dmg" > "$dmg.sha256")
+scripts/verify-release.sh "$stage/$dmg" "$version" "$mode"
+mv "$stage/$dmg" "$stage/$dmg.sha256" "$out/"
+echo "$out/$dmg"

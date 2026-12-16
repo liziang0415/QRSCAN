@@ -14,7 +14,7 @@ Build a small Mac app that makes scanning a QR code as quick as taking a screens
 - Provide a camera mode with a live MacBook camera preview and QR scanning.
 - Manage development through GitHub, including issues, pull requests, CI, and releases.
 
-This document tracks the work. GitHub repository: https://github.com/liziang0415/QRSCAN (public). The [v0.1.0 prerelease](https://github.com/liziang0415/QRSCAN/releases/tag/v0.1.0) is for testing only.
+This document tracks the work. GitHub repository: https://github.com/liziang0415/QRSCAN (public). The [v0.1.1 DMG prerelease](https://github.com/liziang0415/QRSCAN/releases/tag/v0.1.1) is for testing only.
 
 ## 2. Proposed defaults
 
