@@ -401,7 +401,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = local.qrscan.app;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.liziang0415.QRSCAN;
 				SDKROOT = macosx;
 			};
 			name = Release;
