@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         item.button?.image = NSImage(systemSymbolName: "qrcode.viewfinder", accessibilityDescription: "QRSCAN")
         let menu = NSMenu()
         menu.addItem(action("Scan Screen", #selector(scan)))
-        menu.addItem(action("Cancel Scan", #selector(cancelScan)))
+        menu.addItem(action("Cancel Scan", #selector(cancelCurrentScan)))
         menu.addItem(action("Camera Scan…", #selector(openCamera)))
         menu.addItem(.separator())
         menu.addItem(action("Settings…", #selector(openSettings)))
@@ -60,6 +60,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc private func scan() { model.scanScreen() }
     @objc private func cancelScan() { model.scanner.cancel() }
+    @objc private func cancelCurrentScan() {
+        model.camera.pause()
+        cancelScan()
+    }
     @objc private func quit() { NSApplication.shared.terminate(nil) }
 
     private func showResult(_ result: ScanPresentation?) {
@@ -100,15 +104,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
-        guard let window = notification.object as? NSWindow, window === resultWindow else { return }
-        model.scanner.dismiss()
+        guard let window = notification.object as? NSWindow else { return }
+        if window === cameraWindow {
+            model.camera.reset()
+            model.permissions.refresh()
+        } else if window === resultWindow {
+            model.scanner.dismiss()
+        }
     }
 
     func applicationDidResignActive(_ notification: Notification) {
         if picker != nil { cancelScan() }
     }
 
-    func applicationWillTerminate(_ notification: Notification) { model?.scanner.cancel() }
+    func applicationWillTerminate(_ notification: Notification) {
+        model?.camera.reset()
+        model?.scanner.cancel()
+    }
+
+    func windowDidMiniaturize(_ notification: Notification) {
+        if notification.object as? NSWindow === cameraWindow { model.camera.pause() }
+    }
 
     @objc private func openSettings() {
         if settingsWindow == nil {
@@ -119,15 +135,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc private func openCamera() {
         if cameraWindow == nil {
-            cameraWindow = makeWindow(title: "Camera Scan", view:
-                VStack(spacing: 16) {
-                    Image(systemName: "camera.viewfinder").font(.system(size: 36)).foregroundStyle(.secondary)
-                    Text("Camera scanning is coming in milestone 4").font(.headline)
-                    Text("For now, use Scan Screen to check QR detection on your displays. Your camera has not been started.")
-                        .foregroundStyle(.secondary).multilineTextAlignment(.center)
-                }.padding(32).frame(width: 420, height: 200))
+            let view = CameraView(camera: model.camera, close: { [weak self] in self?.cameraWindow?.close() })
+            let window = CameraWindow(contentViewController: NSHostingController(rootView: view))
+            window.camera = model.camera
+            window.title = "Camera Scan"
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.delegate = self
+            window.center()
+            cameraWindow = window
         }
         present(cameraWindow!)
+        if model.camera.phase == .idle { model.camera.start() }
     }
 
     private func makeWindow<Content: View>(title: String, view: Content) -> NSWindow {

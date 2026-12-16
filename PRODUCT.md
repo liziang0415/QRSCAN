@@ -10,7 +10,7 @@ Mac users who want to scan an on-screen QR code using a shortcut, or scan a phys
 
 ## Design principles
 
-Keep scanning quick, make permission failures actionable, preserve keyboard access, and use familiar native controls. Milestone 2 adds single-result screen scanning, browser opening, copyable results, and cancellation. Milestone 3 adds visual selection. Camera scanning is planned for milestone 4.
+Keep scanning quick, make permission failures actionable, preserve keyboard access, and use familiar native controls. Milestone 2 adds single-result screen scanning, browser opening, copyable results, and cancellation. Milestone 3 adds visual selection. Camera scanning freezes the first successful frame and requires an explicit restart.
 
 ## Implementation defaults
 
