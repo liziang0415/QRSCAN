@@ -91,6 +91,11 @@ final class CameraModel: ObservableObject {
         phase = .result(result)
     }
 
+    func accessRevoked() {
+        reset()
+        phase = .denied
+    }
+
     func pause() {
         guard phase != .idle else { return }
         reset()

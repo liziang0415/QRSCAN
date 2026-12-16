@@ -4,23 +4,41 @@ import AVFoundation
 @MainActor
 final class PermissionService: ObservableObject {
     @Published private(set) var screenGranted = false
-    @Published private(set) var cameraStatus = "Not requested"
+    @Published private(set) var cameraAuthorization: AVAuthorizationStatus = .notDetermined
+    private let checkScreen: () -> Bool
+    private let askScreen: () -> Void
+    private let checkCamera: () -> AVAuthorizationStatus
+    private var requestedScreen = false
 
-    init() { refresh() }
+    init(checkScreen: @escaping () -> Bool = { CGPreflightScreenCaptureAccess() },
+         askScreen: @escaping () -> Void = { _ = CGRequestScreenCaptureAccess() },
+         checkCamera: @escaping () -> AVAuthorizationStatus = { AVCaptureDevice.authorizationStatus(for: .video) }) {
+        self.checkScreen = checkScreen
+        self.askScreen = askScreen
+        self.checkCamera = checkCamera
+        refresh()
+    }
 
-    func refresh() {
-        screenGranted = CGPreflightScreenCaptureAccess()
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized: cameraStatus = "Allowed"
-        case .denied: cameraStatus = "Denied"
-        case .restricted: cameraStatus = "Restricted"
-        case .notDetermined: cameraStatus = "Not requested"
-        @unknown default: cameraStatus = "Unknown"
+    var cameraStatus: String {
+        switch cameraAuthorization {
+        case .authorized: return "Allowed"
+        case .denied: return "Denied"
+        case .restricted: return "Restricted"
+        case .notDetermined: return "Not requested"
+        @unknown default: return "Unknown"
         }
     }
 
-    func requestScreen() {
-        CGRequestScreenCaptureAccess()
+    func refresh() {
+        screenGranted = checkScreen()
+        if screenGranted { requestedScreen = false }
+        cameraAuthorization = checkCamera()
+    }
+
+    func requestScreen(explicit: Bool = true) {
+        guard !screenGranted, explicit || !requestedScreen else { return }
+        requestedScreen = true
+        askScreen()
         refresh()
     }
 

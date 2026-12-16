@@ -1,6 +1,6 @@
 # QRSCAN — macOS QR scanner development plan
 
-Status: milestone 4 implemented with synthetic camera tests. Physical camera and display checks remain open.
+Status: milestone 5 changes implemented. Hardware acceptance remains open in [issue #8](https://github.com/liziang0415/QRSCAN/issues/8).
 Updated: 2026-12-16
 Source: initial product planning discussion.
 
@@ -213,12 +213,15 @@ See [camera verification](docs/M4-validation.md) and [issue #6](https://github.c
 
 ### M5 — Reliability and polish
 
-- [ ] Test permission denial/revocation and recovery.
-- [ ] Test shortcut conflicts, repeated presses, screen/camera mode switching, and stale callbacks.
-- [ ] Test sleep/wake, full-screen apps, multiple Spaces, display changes, and camera interruptions.
-- [ ] Finish keyboard/accessibility behavior and readable error messages.
-- [ ] Profile scan latency and idle/camera resource use; tune frame frequency using measurements.
-- [ ] Add optional launch at login if core flows are complete.
+- [x] Test permission denial, revocation, and recovery with controlled permission states.
+- [x] Test shortcut conflicts, repeated presses, screen/camera mode switching, and stale callbacks.
+- [x] Exercise simulated sleep, wake, Space changes, display changes, and camera interruptions.
+- [x] Improve keyboard commands, accessibility feedback, and error messages.
+- [x] Measure detector latency, idle usage, and synthetic camera processing. Tune detection frequency.
+- [x] Add optional launch at login and test approval and failure states.
+- [ ] Verify real device permissions, camera resource use, VoiceOver, full-screen Spaces, physical displays, sleep/wake, and login startup on hardware.
+
+See [M5 measurements and manual checks](docs/M5-validation.md).
 
 **Done when:** the manual test matrix passes without stuck overlays, duplicate tabs, UI hangs, or leaked camera sessions. Document measured performance and remaining platform limitations.
 

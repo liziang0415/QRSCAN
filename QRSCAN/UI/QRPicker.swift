@@ -85,11 +85,15 @@ final class QRPicker {
     }
 
     private func focus(_ index: Int) {
+        let changed = focused != index
         focused = index
         for (number, button) in buttons {
             button.selectedCode = number == index
         }
         let choice = choices[index]
+        if changed, let button = buttons[index] {
+            NSAccessibility.post(element: button, notification: .focusedUIElementChanged)
+        }
         for caption in captions {
             guard let canvas = caption.superview else { continue }
             caption.stringValue = "  \(index + 1) of \(choices.count)    ·    Tab to move    Return to select    Esc to cancel    ·    \(choice.preview)  "

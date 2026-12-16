@@ -22,12 +22,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Hosted unit tests must not register shortcuts or alter app preferences.
         guard NSClassFromString("XCTestCase") == nil else { return }
         model = AppModel()
-        model.showSettings = { [weak self] in self?.openSettings() }
+        model.lifecycle.accessNeeded = { [weak self] in self?.openSettings() }
         resultObservation = model.scanner.$presentation.sink { [weak self] result in
             self?.showResult(result)
         }
-        NotificationCenter.default.addObserver(self, selector: #selector(cancelScan),
-            name: NSApplication.didChangeScreenParametersNotification, object: nil)
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(systemSymbolName: "qrcode.viewfinder", accessibilityDescription: "QRSCAN")
         let menu = NSMenu()
@@ -91,6 +89,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 })))
         panel.title = result.title
         panel.styleMask = [.titled, .closable, .utilityWindow]
+        panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
         panel.delegate = self
@@ -159,6 +158,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func present(_ window: NSWindow) {
+        window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         NSApplication.shared.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
     }
