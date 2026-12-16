@@ -14,12 +14,12 @@ protocol CameraSource: Sendable {
 /// Session ownership, frame decoding and all mutable state live on one serial queue.
 final class CameraCapture: NSObject, CameraSource, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
     private let queue = DispatchQueue(label: "QRSCAN.camera", qos: .userInitiated)
-    private let context = CIContext()
+    private lazy var context = CIContext()
     private var session: AVCaptureSession?
     private var output: AVCaptureVideoDataOutput?
     private var observers: [NSObjectProtocol] = []
     private var sink: AsyncStream<CameraEvent>.Continuation?
-    private var lastFrame = 0.0
+    private var cadence = CameraCadence()
     private var watchdog: DispatchWorkItem?
 
     func frames() -> AsyncStream<CameraEvent> {
@@ -45,7 +45,7 @@ final class CameraCapture: NSObject, CameraSource, AVCaptureVideoDataOutputSampl
         session = nil
         sink?.finish()
         sink = nil
-        lastFrame = 0
+        cadence = CameraCadence()
     }
 
     private func fail(_ message: String) {
@@ -113,13 +113,12 @@ final class CameraCapture: NSObject, CameraSource, AVCaptureVideoDataOutputSampl
                        from connection: AVCaptureConnection) {
         guard output === self.output, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let now = ProcessInfo.processInfo.systemUptime
-        guard now - lastFrame >= 1.0 / 15 else { return }
-        lastFrame = now
+        guard let detect = cadence.sample(at: now) else { return }
         let source = CIImage(cvPixelBuffer: buffer)
         guard let image = context.createCGImage(source, from: source.extent) else { return }
         armWatchdog()
         do {
-            let frame = try Self.analyze(image)
+            let frame = try Self.analyze(image, detect: detect)
             sink?.yield(.frame(frame))
             // Stop accepting samples immediately. Stop the session after this delegate call returns.
             if !frame.codes.isEmpty {
@@ -137,9 +136,24 @@ final class CameraCapture: NSObject, CameraSource, AVCaptureVideoDataOutputSampl
         }
     }
 
-    static func analyze(_ image: CGImage) throws -> CapturedFrame {
+    static func analyze(_ image: CGImage, detect: Bool = true) throws -> CapturedFrame {
         CapturedFrame(id: UUID(), displayID: 0,
             displayBounds: CGRect(x: 0, y: 0, width: image.width, height: image.height),
-            image: image, codes: try QRDetector().detect(in: image))
+            image: image, codes: detect ? try QRDetector().detect(in: image) : [])
+    }
+}
+
+/// Keep preview updates smooth while limiting repeated Vision work on a static scene.
+struct CameraCadence {
+    private var nextPreview = 0.0
+    private var nextDetection = 0.0
+
+    // nil drops the sample, false updates the preview, true also runs Vision.
+    mutating func sample(at time: Double) -> Bool? {
+        guard time + 0.002 >= nextPreview else { return nil }
+        nextPreview = max(time, nextPreview) + 1.0 / 15
+        guard time + 0.002 >= nextDetection else { return false }
+        nextDetection = max(time, nextDetection) + 2.0 / 15
+        return true
     }
 }

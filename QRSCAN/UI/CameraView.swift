@@ -32,7 +32,9 @@ struct CameraView: View {
                             .buttonStyle(.plain)
                             .frame(width: rect.width, height: rect.height)
                             .position(x: rect.midX, y: rect.midY)
-                            .accessibilityLabel("QR code \(i + 1), \(choice.preview)")
+                            .accessibilityLabel("QR code \(i + 1) of \(camera.choices.count), \(choice.preview)")
+                            .accessibilityAddTraits(active ? .isSelected : [])
+                            .accessibilityHint("Select this code")
                             .onHover { if $0 { camera.focus(i) } }
                         }
                     }
@@ -75,13 +77,14 @@ struct CameraView: View {
                     Button(copied ? "Copied" : "Copy") {
                         NSPasteboard.general.clearContents()
                         copied = NSPasteboard.general.setString(payload, forType: .string)
-                    }
+                    }.keyboardShortcut("c", modifiers: [.command, .shift])
                 }
                 if camera.phase == .live || camera.phase == .requesting || camera.phase == .selecting {
                     Button("Cancel") { camera.pause() }.keyboardShortcut(.cancelAction)
                 } else {
                     Button("Close", action: close).keyboardShortcut(.cancelAction)
-                    Button("Scan Again") { copied = false; camera.start() }.buttonStyle(.borderedProminent)
+                    Button("Scan Again") { copied = false; camera.start() }
+                        .buttonStyle(.borderedProminent).keyboardShortcut("r", modifiers: .command)
                 }
             }.padding(.horizontal, 18).frame(width: 640, height: 104)
         }

@@ -25,11 +25,11 @@ struct ScanResultView: View {
                 Button(copied ? "Copied" : "Copy") {
                     NSPasteboard.general.clearContents()
                     copied = NSPasteboard.general.setString(payload, forType: .string)
-                }
+                }.keyboardShortcut("c", modifiers: [.command, .shift])
             }
             HStack {
                 if result.kind != .notice {
-                    Button("Scan Again", action: retry)
+                    Button("Scan Again", action: retry).keyboardShortcut("r", modifiers: .command)
                 }
                 Spacer()
                 Button("Close", action: close).keyboardShortcut(.cancelAction)

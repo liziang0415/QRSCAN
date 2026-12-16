@@ -1,6 +1,6 @@
 # Camera Scan verification
 
-The AVFoundation service uses the built-in camera and requests video access on demand. A serial queue runs Vision on at most one frame at a time, capped at 15 samples per second. The output drops late frames and the preview stream buffers only the newest frame. A six-second video stall after session startup triggers a retry prompt.
+The AVFoundation service uses the built-in camera and requests video access on demand. Milestone 4 ran Vision on at most one frame at a time, capped at 15 samples per second. [Milestone 5](M5-validation.md) separates preview and detection timing. The output drops late frames and the preview stream buffers only the newest frame. A six-second video stall after session startup triggers a retry prompt.
 
 The preview and detector use the same unmirrored image. The view fits the entire image and converts Vision’s bottom-left coordinates into top-left view coordinates, including letterboxing. On detection, the camera stops and the captured image remains in memory until retry, cancellation or close. Screen and camera modes share URL validation and browser routing.
 

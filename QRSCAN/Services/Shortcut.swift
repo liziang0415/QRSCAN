@@ -33,10 +33,23 @@ final class ShortcutService {
     private var handler: EventHandlerRef?
     private var hotKey: EventHotKeyRef?
     private var current: Shortcut?
+    private var held = false
+    private var registrationID: UInt32 = 0
+
+    func resetKeyState() { held = false }
+
+    func keyChanged(pressed: Bool) {
+        guard held != pressed else { return }
+        held = pressed
+        if pressed { onPress?() }
+    }
+
     var onPress: (() -> Void)?
 
     init() {
-        var event = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        var events = [kEventHotKeyPressed, kEventHotKeyReleased].map {
+            EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32($0))
+        }
         let status = InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
             guard let context, let event else { return OSStatus(eventNotHandledErr) }
             var identifier = EventHotKeyID()
@@ -45,9 +58,11 @@ final class ShortcutService {
             guard result == noErr, identifier.signature == 0x51525343 else {
                 return OSStatus(eventNotHandledErr)
             }
-            Unmanaged<ShortcutService>.fromOpaque(context).takeUnretainedValue().onPress?()
+            let service = Unmanaged<ShortcutService>.fromOpaque(context).takeUnretainedValue()
+            guard identifier.id == service.registrationID else { return OSStatus(eventNotHandledErr) }
+            service.keyChanged(pressed: GetEventKind(event) == UInt32(kEventHotKeyPressed))
             return noErr
-        }, 1, &event, Unmanaged.passUnretained(self).toOpaque(), &handler)
+        }, 2, &events, Unmanaged.passUnretained(self).toOpaque(), &handler)
         if status != noErr { handler = nil }
     }
 
@@ -57,12 +72,15 @@ final class ShortcutService {
         if shortcut == current { return }
         var candidate: EventHotKeyRef?
         let status = RegisterEventHotKey(Shortcut.keys[shortcut.key]!, shortcut.modifiers,
-            EventHotKeyID(signature: 0x51525343, id: 1), GetApplicationEventTarget(), 0, &candidate)
+            EventHotKeyID(signature: 0x51525343, id: registrationID &+ 1), GetApplicationEventTarget(), 0, &candidate)
         guard status == noErr, let candidate else {
-            throw Failure(message: "Could not register this shortcut (macOS code \(status)). It may be in use. Choose another combination; your previous shortcut is unchanged.")
+            let previous = current.map { " \($0.label) is still active." } ?? " No shortcut is active."
+            throw Failure(message: "Couldn’t register \(shortcut.label). Choose another combination." + previous)
         }
         // Register first so a conflict never removes the working shortcut.
         if let hotKey { UnregisterEventHotKey(hotKey) }
+        registrationID &+= 1
+        resetKeyState()
         hotKey = candidate
         current = shortcut
     }

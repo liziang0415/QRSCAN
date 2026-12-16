@@ -2,7 +2,7 @@
 
 A native macOS menu-bar QR scanner, under development.
 
-## Milestone 4 prototype
+## Milestone 5 prototype
 
 - Menu-bar actions for Scan Screen, Cancel Scan, Camera Scan, Settings, and Quit.
 - Configurable global shortcut, default **Control + Shift + Q**, with conflict feedback and saved preferences.
@@ -10,6 +10,14 @@ A native macOS menu-bar QR scanner, under development.
 - Capture all displays once, then open a single valid HTTP/HTTPS QR link in the default browser.
 - Copyable text results, no-code feedback, multiple-code detection, cancellation, and retryable failures.
 - SwiftUI settings, a shared Xcode scheme, automated tests, and GitHub Actions CI.
+
+## Shortcuts and startup
+
+Hold the screen shortcut for one scan. Release it before scanning again. In a result window, press **Shift-Command-C** to copy the whole payload or **Command-R** to scan again. Escape cancels a picker or closes a result.
+
+In **Settings → Startup**, turn on **Launch QRSCAN at login** if desired. Approve it in Login Items if macOS asks. For a stable login item, use an installed app at a fixed path.
+
+Sleep and session switching cancel scans and pause the camera. After wake, start a new scan explicitly. Switching Spaces or changing displays cancels an active screen capture or picker. See [measurements and remaining checks](docs/M5-validation.md).
 
 ## Camera Scan
 
